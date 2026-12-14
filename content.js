@@ -1,0 +1,92 @@
+// ─────────────────────────────────────────────────────────────────────
+//  SITE CONTENT
+//  This is the only file you need to edit to update the site.
+//  Change the text between the quotes, save, commit. That's it.
+//
+//  Tips
+//  • Keep the commas at the end of each line and each { } block.
+//  • To add an app or project, copy a whole { ... } block, paste it
+//    below the last one, and change the text.
+//  • Screenshots go in the images/ folder. Leave screenshot as ""
+//    and the card shows a "Screenshot coming" placeholder instead.
+//  • status must be one of: "Live", "In development", "Beta",
+//    "Experiment", "Archived"
+// ─────────────────────────────────────────────────────────────────────
+
+window.SITE = {
+
+  // ── Featured apps: the big cards ──────────────────────────────────
+  apps: [
+    {
+      name: "Zoor",
+      subtitle: "House of Strength",
+      status: "Live",
+      what: "One fast place to log a full gym session: lifting, cardio and mobility.",
+      forWho: "People who want their whole workout in one log.",
+      next: "A native iOS version.",
+      screenshot: "images/zoor-dashboard.jpg",
+      screenshotAlt: "Zoor's dashboard on a phone: weekly targets for muscle groups, sets and exercises, and the next planned workout, Day A – Squat.",
+      links: [
+        { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
+        { label: "Source", url: "https://github.com/arouzati/lift-log" },
+      ],
+    },
+    {
+      name: "Goftegoo",
+      subtitle: "Persian ⇄ English, live",
+      status: "In development",
+      what: "Live Persian–English transcription and translation, so family conversations across languages are easier to follow.",
+      forWho: "Families who move between Persian and English.",
+      note: "It records only with everyone's explicit consent.",
+      next: "Not public yet. Email me to hear when it's ready.",
+      screenshot: "",
+      screenshotAlt: "",
+      links: [
+        { label: "Follow the build", url: "mailto:arouzati@gmail.com?subject=Goftegoo", primary: true },
+      ],
+    },
+  ],
+
+  // ── Selected GitHub projects: smaller cards ───────────────────────
+  projects: [
+    {
+      name: "QuietSync",
+      status: "Experiment",
+      what: "A Chrome extension that mutes streaming players during ads and unmutes when the show returns. Watch-together mode links play and pause across two computers.",
+      forWho: "People who stream in Chrome.",
+      statusNote: "Works on Netflix. YouTube, Hulu, HBO Max and Prime Video aren't checked on the real sites yet.",
+      next: "Test those four.",
+      tech: ["JavaScript", "Chrome extension", "Cloudflare Worker"],
+      url: "https://github.com/arouzati/quietsync",
+    },
+    {
+      name: "roku-ad-mute",
+      status: "Experiment",
+      what: "Mutes ads on my Roku TV.",
+      forWho: "Roku TV watchers.",
+      statusNote: "Works on HBO Max and Hulu, not on every streaming service yet.",
+      next: "Try more services.",
+      tech: ["Python"],
+      url: "https://github.com/arouzati/roku-ad-mute",
+    },
+  ],
+
+  // ── Now: what you're working on. Update by hand each month. ───────
+  now: {
+    updated: "December 2026",
+    items: [
+      "Shipping updates to Zoor.",
+      "Building Goftegoo.",
+      "Testing QuietSync on more services.",
+    ],
+  },
+
+  // ── Contact and social links ──────────────────────────────────────
+  email: "arouzati@gmail.com",
+  socials: [
+    { label: "GitHub", handle: "arouzati", url: "https://github.com/arouzati" },
+    { label: "X", handle: "@amiricle__", url: "https://x.com/amiricle__" },
+    { label: "Instagram", handle: "@amiricle__", url: "https://www.instagram.com/amiricle__/" },
+    { label: "Threads", handle: "@amiricle__", url: "https://www.threads.com/@amiricle__" },
+  ],
+};
