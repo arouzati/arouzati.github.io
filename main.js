@@ -49,11 +49,26 @@
     return '<article class="project">' + shot +
       '<div class="app-head"><h3>' + esc(p.name) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
-      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
+      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) +
+        (p.liveStats ? '<div class="live" data-src="' + esc(p.liveStats) + '" hidden><dt>Live</dt><dd></dd></div>' : "") + "</dl>" +
       (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
       '<a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
       "</article>";
   }).join("");
+
+  // Live totals (e.g. QuietSync's relay). Shown only when the fetch works and there's something to count.
+  Array.prototype.forEach.call(document.querySelectorAll(".live[data-src]"), function (row) {
+    fetch(row.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (d) {
+      var t = d && d.allTime;
+      if (!t || !t.people || !t.breaks) return;
+      var mins = Math.round(t.seconds / 60);
+      var quiet = mins < 60 ? mins + (mins === 1 ? " minute" : " minutes") : Math.round(mins / 60) + (Math.round(mins / 60) === 1 ? " hour" : " hours");
+      var n = function (x) { return Number(x).toLocaleString("en-US"); };
+      row.querySelector("dd").textContent = n(t.people) + (t.people === 1 ? " person" : " people") + " · " +
+        n(t.breaks) + (t.breaks === 1 ? " ad break" : " ad breaks") + " muted · " + quiet + " of quiet";
+      row.hidden = false;
+    }).catch(function () {});
+  });
 
   // Now
   var now = site.now || {};

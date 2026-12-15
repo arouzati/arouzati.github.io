@@ -59,6 +59,8 @@ window.SITE = {
       tech: ["JavaScript", "Chrome extension", "Cloudflare Worker"],
       url: "https://quietsync-relay.qs-watch.workers.dev/get",
       linkLabel: "Install QuietSync",
+      // Optional: totals fetched in the visitor's browser and shown as a "Live" line. Hidden if it fails or is empty.
+      liveStats: "https://quietsync-relay.qs-watch.workers.dev/stats",
       // Optional picture at the top of a project card. Leave image as "" for none.
       image: "images/quietsync-stats.jpg",
       imageAlt: "QuietSync in December 2026: 214 ad breaks muted, 1 hour 47 minutes of quiet. Netflix 142, Hulu 36, YouTube 36.",

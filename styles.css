@@ -266,6 +266,7 @@ h3 { font: 400 34px/1.05 var(--serif); margin: 0; }
 .facts div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; font-size: 15px; }
 .facts dt { font-weight: 600; color: var(--camel-ink); }
 .facts dd { margin: 0; color: var(--navy-soft); }
+.facts div[hidden] { display: none; }
 
 @media (max-width: 760px) {
   .app { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px; }
