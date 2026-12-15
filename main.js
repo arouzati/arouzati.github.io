@@ -13,16 +13,18 @@
   function badge(status) { return '<span class="badge badge-' + slug(status) + '">' + esc(status) + "</span>"; }
   function isExternal(url) { return /^https?:/.test(url); }
   function linkAttrs(url) { return 'href="' + esc(url) + '"' + (isExternal(url) ? ' target="_blank" rel="noopener"' : ""); }
+  // The ↗ glyph, wrapped so it can slide out and back in on hover (motion in styles.css)
+  var ARROW = '<span class="arr" aria-hidden="true"><span>↗</span></span>';
   function fact(term, text) { return text ? "<div><dt>" + term + "</dt><dd>" + esc(text) + "</dd></div>" : ""; }
 
   // Apps
   var appList = document.getElementById("app-list");
   appList.innerHTML = (site.apps || []).map(function (a) {
     var shot = a.screenshot
-      ? '<div class="phone"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" loading="lazy" width="320" height="640"></div>'
+      ? '<div class="phone-stage"><div class="phone"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" loading="lazy" width="320" height="640"></div></div>'
       : '<div class="phone placeholder" role="img" aria-label="Screenshot not available yet"><div><strong>Screenshot coming</strong>when it\'s ready to show</div></div>';
     var links = (a.links || []).map(function (l) {
-      return '<a class="btn btn-small ' + (l.primary ? "btn-primary" : "btn-ghost") + '" ' + linkAttrs(l.url) + ">" + esc(l.label) + (isExternal(l.url) ? " ↗" : "") + "</a>";
+      return '<a class="btn btn-small ' + (l.primary ? "btn-primary" : "btn-ghost") + '" ' + linkAttrs(l.url) + ">" + esc(l.label) + (isExternal(l.url) ? ARROW : "") + "</a>";
     }).join("");
     return '<article class="app">' + shot +
       "<div>" +
@@ -40,12 +42,16 @@
   if (!projects.length) document.getElementById("projects").hidden = true;
   projectList.innerHTML = projects.map(function (p) {
     var tech = (p.tech || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
-    return '<article class="project">' +
+    // If the image file is missing, the figure removes itself instead of showing a broken image
+    var shot = p.image
+      ? '<figure class="project-shot"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" width="1080" height="1080" onerror="this.parentNode.remove()"></figure>'
+      : "";
+    return '<article class="project">' + shot +
       '<div class="app-head"><h3>' + esc(p.name) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
       '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
       (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
-      '<a class="more" ' + linkAttrs(p.url) + ">View on GitHub ↗</a>" +
+      '<a class="more ink" ' + linkAttrs(p.url) + ">View on GitHub" + ARROW + "</a>" +
       "</article>";
   }).join("");
 
@@ -62,7 +68,7 @@
   }
   document.getElementById("social-list").innerHTML = (site.socials || []).map(function (s) {
     return "<li><a " + linkAttrs(s.url) + ' aria-label="' + esc(s.label) + ", " + esc(s.handle) + ' (opens in a new tab)">' +
-      '<span class="label">' + esc(s.label) + ' ↗</span><span class="handle">' + esc(s.handle) + "</span></a></li>";
+      '<span class="label">' + esc(s.label) + ARROW + '</span><span class="handle">' + esc(s.handle) + "</span></a></li>";
   }).join("");
 
   document.getElementById("year").textContent = new Date().getFullYear();

@@ -12,6 +12,7 @@ Plain HTML, CSS and a little JavaScript. No build step, no framework, no trackin
 | `index.html` | Page layout, plus the hero, "How I build" and About text | Only to change those three sections |
 | `styles.css` | Colors, fonts, spacing | Only to change the look |
 | `main.js` | Turns `content.js` into the cards on the page | No |
+| `motion.js` | Small interactions: header on scroll, nav hairline, phone tilt, copy email | No |
 | `404.html` | The "page not found" page | Rarely |
 | `images/` | Screenshots, the share image (`og.png`), the phone icon | Add screenshots here |
 | `favicon.svg` | Browser tab icon | Rarely |
@@ -45,6 +46,8 @@ Open `content.js`, change the text between the quotes, save and refresh the brow
 3. Set `screenshotAlt` to one sentence describing what's on screen.
 
 With `screenshot: ""` the card shows a "Screenshot coming" placeholder. Never use a mock-up in its place.
+
+**Add a picture to a project card.** Projects can have an optional square image (`image` and `imageAlt`), shown at the top of the card. Use `image: ""` for none. If the file is missing, the card simply shows no picture.
 
 **Common mistake.** If the cards disappear, a comma or quote is missing in `content.js`. Open the page, right-click > Inspect > Console, and the error names the line.
 
@@ -85,7 +88,7 @@ Buy the domain, then in **Settings > Pages > Custom domain** enter it and follow
 - [x] Email and social links
 - [x] Photo decision: none for v1
 - [x] Domain decision: arouzati.github.io for now
-- [ ] Goftegoo screenshot, when there's something you're happy to show
+- [x] Goftegoo screenshot (Translate tab)
 - [ ] Instagram: the account is private and its bio mentions banking. Fine if intended.
 - [ ] After publishing, paste the URL into a message to yourself to check the share preview
 

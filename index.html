@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.className += " js";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amir Rouzati: small, focused apps</title>
   <meta name="description" content="I'm Amir Rouzati. I build small, focused apps and let real users decide which ones survive. Zoor, Goftegoo and more.">
@@ -46,7 +47,7 @@
     <main id="main">
       <!-- ── Hero ───────────────────────────────────────── -->
       <div class="hero" id="top">
-        <h1>I'm Amir Rouzati. <span class="line2">I build small, focused apps.</span></h1>
+        <h1><span class="line"><span>I'm Amir Rouzati.</span></span> <span class="line line2"><span>I build small, focused apps.</span></span></h1>
         <hr class="rule">
         <p>And I let real users decide which ones survive.</p>
         <div class="actions">
@@ -114,7 +115,9 @@
         <p class="eyebrow">Contact</p>
         <h2 id="contact-title">Say hi</h2>
         <p class="contact-lead">Building something similar, or want to try an app early? Email me.</p>
-        <a class="email-link" id="email-link" href="mailto:arouzati@gmail.com">arouzati@gmail.com</a>
+        <div class="email-row" id="email-row">
+          <a class="email-link ink" id="email-link" href="mailto:arouzati@gmail.com">arouzati@gmail.com</a>
+        </div>
         <ul class="socials" id="social-list">
           <noscript>
             <li><a href="https://github.com/arouzati"><span class="label">GitHub</span></a></li>
@@ -125,11 +128,12 @@
 
     <footer class="site-footer">
       <span>© <span id="year">2026</span> Amir Rouzati</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Back to top <span class="up" aria-hidden="true">↑</span></a>
     </footer>
   </div>
 
   <script src="content.js"></script>
   <script src="main.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
