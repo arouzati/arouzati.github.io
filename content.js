@@ -54,10 +54,11 @@ window.SITE = {
       status: "Experiment",
       what: "A Chrome extension that mutes streaming players during ads and unmutes when the show returns. Watch-together mode links play and pause across two computers.",
       forWho: "People who stream in Chrome.",
-      statusNote: "Works on Netflix, Hulu and YouTube. HBO Max and Prime Video aren't checked on the real sites yet.",
-      next: "Test HBO Max and Prime Video.",
+      statusNote: "Version 0.9 works on Netflix, Hulu, HBO Max, Prime Video and YouTube, picture-in-picture included. Ad muting on YouTube isn't checked yet.",
+      next: "Watch together with two players, and check YouTube ad muting.",
       tech: ["JavaScript", "Chrome extension", "Cloudflare Worker"],
-      url: "https://github.com/arouzati/quietsync",
+      url: "https://quietsync-relay.qs-watch.workers.dev/get",
+      linkLabel: "Install QuietSync",
       // Optional picture at the top of a project card. Leave image as "" for none.
       image: "images/quietsync-stats.jpg",
       imageAlt: "QuietSync in December 2026: 214 ad breaks muted, 1 hour 47 minutes of quiet. Netflix 142, Hulu 36, YouTube 36.",
@@ -80,7 +81,7 @@ window.SITE = {
     items: [
       "Shipping updates to Zoor.",
       "Building Goftegoo.",
-      "Testing QuietSync on more services.",
+      "Testing QuietSync watch-together.",
     ],
   },
 

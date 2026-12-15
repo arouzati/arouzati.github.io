@@ -51,7 +51,7 @@
       '<p class="what">' + esc(p.what) + "</p>" +
       '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
       (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
-      '<a class="more ink" ' + linkAttrs(p.url) + ">View on GitHub" + ARROW + "</a>" +
+      '<a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
       "</article>";
   }).join("");
 
