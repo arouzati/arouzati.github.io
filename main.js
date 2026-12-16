@@ -14,14 +14,16 @@
   function isExternal(url) { return /^https?:/.test(url); }
   function linkAttrs(url) { return 'href="' + esc(url) + '"' + (isExternal(url) ? ' target="_blank" rel="noopener"' : ""); }
   // The ↗ glyph, wrapped so it can slide out and back in on hover (motion in styles.css)
-  var ARROW = '<span class="arr" aria-hidden="true"><span>↗</span></span>';
+  var ARROW = '<span class="arr" aria-hidden="true"><span>↗</span></span><span class="visually-hidden"> (opens in a new tab)</span>';
   function fact(term, text) { return text ? "<div><dt>" + term + "</dt><dd>" + esc(text) + "</dd></div>" : ""; }
 
   // Apps
   var appList = document.getElementById("app-list");
-  appList.innerHTML = (site.apps || []).map(function (a) {
+  appList.innerHTML = (site.apps || []).map(function (a, i) {
+    // The first screenshot is the largest thing on the first screen: fetch it first, lazy-load the rest
+    var load = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
     var shot = a.screenshot
-      ? '<div class="phone-stage"><div class="phone"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" loading="lazy" width="320" height="640"></div></div>'
+      ? '<div class="phone-stage"><div class="phone"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" ' + load + ' width="320" height="640"></div></div>'
       : '<div class="phone placeholder" role="img" aria-label="Screenshot not available yet"><div><strong>Screenshot coming</strong>when it\'s ready to show</div></div>';
     var links = (a.links || []).map(function (l) {
       return '<a class="btn btn-small ' + (l.primary ? "btn-primary" : "btn-ghost") + '" ' + linkAttrs(l.url) + ">" + esc(l.label) + (isExternal(l.url) ? ARROW : "") + "</a>";

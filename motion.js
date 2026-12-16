@@ -1,5 +1,5 @@
-// Small interactions: header on scroll, the nav hairline, the phone tilt,
-// the "Four rules" reveal and copy-the-email. Everything here is optional:
+// Small interactions: header on scroll, the nav hairline, the phone tilt
+// and copy-the-email. Everything here is optional:
 // the site works the same without it. You shouldn't need to edit this file.
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -49,20 +49,23 @@
       entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
       var active = null;
       sections.forEach(function (s) { if (visible[s.id]) active = s.id; });
-      // Sections without their own nav link (How I build, About) hide the hairline
+      // Sections without their own nav link (How I build, About) keep the last link lit
+      var hasLink = links.some(function (a) { return a.getAttribute("href") === "#" + active; });
+      if (active && !hasLink) return;
       if (active !== (current && current.getAttribute("href").slice(1))) setCurrent(active);
     }, { rootMargin: "-40% 0px -59% 0px" });
     sections.forEach(function (s) { io.observe(s); });
     window.addEventListener("resize", function () { place(current); });
   }
 
-  // ── Phone: leans toward the pointer, glare follows ─────────────
-  // Mouse and trackpad only; off for touch and for reduced motion.
-  document.querySelectorAll(".app").forEach(function (card) {
+  // ── Phone: leans slightly toward the pointer, glare follows ────
+  // Only while the pointer is on the phone itself. Mouse and trackpad
+  // only; off for touch and for reduced motion.
+  document.querySelectorAll(".app .phone-stage").forEach(function (card) {
     var phone = card.querySelector(".phone:not(.placeholder)");
     if (!phone) return;
     var frame = 0, px = 0, py = 0;
-    var MAX = 5; // degrees
+    var MAX = 2; // degrees
 
     function render() {
       frame = 0;
@@ -89,18 +92,6 @@
     });
   });
 
-  // ── Four rules: each rule is drawn in turn when the list arrives ─
-  var rules = document.querySelector(".principles");
-  if (rules) {
-    if (!("IntersectionObserver" in window)) { rules.classList.add("is-in"); }
-    else {
-      var ro = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { rules.classList.add("is-in"); ro.disconnect(); }
-      }, { rootMargin: "0px 0px -15% 0px" });
-      ro.observe(rules);
-    }
-  }
-
   // ── Email: a quiet "Copy" beside the address ───────────────────
   var row = document.getElementById("email-row");
   var email = document.getElementById("email-link");
@@ -113,7 +104,6 @@
     var status = document.createElement("span");
     status.setAttribute("role", "status");
     status.className = "visually-hidden";
-    status.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";
     var timer = 0;
     var selectEmail = function () {
       var range = document.createRange();
@@ -122,11 +112,13 @@
       sel.removeAllRanges();
       sel.addRange(range);
     };
-    var done = function () {
+    var doneLabel = btn.querySelector(".done");
+    var done = function (copied) {
+      doneLabel.textContent = copied === false ? "Selected" : "Copied";
       btn.classList.add("is-done");
-      status.textContent = "Email address copied";
+      status.textContent = copied === false ? "Address selected. Press Command C or Control C to copy." : "Email address copied";
       clearTimeout(timer);
-      timer = setTimeout(function () { btn.classList.remove("is-done"); status.textContent = ""; }, 2200);
+      timer = setTimeout(function () { btn.classList.remove("is-done"); status.textContent = ""; }, copied === false ? 4000 : 2200);
     };
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(email.textContent.trim()).then(done, function () {
@@ -134,7 +126,7 @@
         selectEmail();
         var ok = false;
         try { ok = document.execCommand("copy"); } catch (e) {}
-        if (ok) { window.getSelection().removeAllRanges(); done(); }
+        if (ok) { window.getSelection().removeAllRanges(); done(); } else { done(false); }
       });
     });
     row.appendChild(btn);

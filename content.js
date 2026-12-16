@@ -24,7 +24,7 @@ window.SITE = {
       what: "One fast place to log a full gym session: lifting, cardio and mobility.",
       forWho: "People who want their whole workout in one log.",
       next: "A native iOS version.",
-      screenshot: "images/zoor-dashboard.jpg",
+      screenshot: "images/zoor-dashboard.webp",
       screenshotAlt: "Zoor's dashboard on a phone: weekly targets for muscle groups, sets and exercises, and the next planned workout, Day A – Squat.",
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
@@ -39,7 +39,7 @@ window.SITE = {
       forWho: "Families who move between Persian and English.",
       note: "It records only with everyone's explicit consent.",
       next: "Not public yet. Email me to hear when it's ready.",
-      screenshot: "images/goftegoo-translate.jpg",
+      screenshot: "images/goftegoo-translate.webp",
       screenshotAlt: "Goftegoo's Translate tab on a phone: a Persian message shown in Persian script, Finglish and English, with a note explaining the idiom \"delam barat tang shode\", and a large Tap to talk button.",
       links: [
         { label: "Follow the build", url: "mailto:arouzati@gmail.com?subject=Goftegoo", primary: true },
@@ -62,7 +62,7 @@ window.SITE = {
       // Optional: totals fetched in the visitor's browser and shown as a "Live" line. Hidden if it fails or is empty.
       liveStats: "https://quietsync-relay.qs-watch.workers.dev/stats",
       // Optional picture at the top of a project card. Leave image as "" for none.
-      image: "images/quietsync-stats.jpg",
+      image: "",
       imageAlt: "QuietSync in December 2026: 214 ad breaks muted, 1 hour 47 minutes of quiet. Netflix 142, Hulu 36, YouTube 36.",
     },
     {
