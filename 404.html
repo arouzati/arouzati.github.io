@@ -8,7 +8,9 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <!-- Persian calligraphy, cut down to just the letters the site uses -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&text=%20%D8%A7%D8%AA%D8%B1%D8%B2%D8%B3%D9%81%D9%84%D9%85%D9%88%DA%AF%DB%8C&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -17,15 +19,20 @@
       <a class="wordmark" href="/">Amir Rouzati</a>
     </header>
     <main class="hero">
+      <div class="hero-text">
       <p class="eyebrow">404</p>
       <h1><span class="line"><span>Nothing here.</span></span> <span class="line line2"><span>Maybe it got cut.</span></span></h1>
-      <hr class="rule">
       <p>That page doesn't exist, or it moved.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/">Go to the homepage</a>
         <a class="btn btn-ghost" href="/lift-log/">Open Zoor</a>
       </div>
+      </div>
+      <div class="rug-wrap">
+        <button class="rug" type="button" data-rug data-seed="404" aria-label="A small rug, woven in code. Click to weave a new one."><canvas aria-hidden="true"></canvas></button>
+      </div>
     </main>
   </div>
+  <script src="/rug.js" defer></script>
 </body>
 </html>

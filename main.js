@@ -15,6 +15,11 @@
   function linkAttrs(url) { return 'href="' + esc(url) + '"' + (isExternal(url) ? ' target="_blank" rel="noopener"' : ""); }
   // The ↗ glyph, wrapped so it can slide out and back in on hover (motion in styles.css)
   var ARROW = '<span class="arr" aria-hidden="true"><span>↗</span></span><span class="visually-hidden"> (opens in a new tab)</span>';
+  // Apps with a slug get their own page at /apps/<slug>/
+  function pageUrl(a) { return "/apps/" + encodeURIComponent(a.slug) + "/"; }
+  function title(a) { return a.slug ? '<a href="' + pageUrl(a) + '">' + esc(a.name) + "</a>" : esc(a.name); }
+  function nameFa(a) { return a.nameFa ? '<span class="fa" lang="fa" aria-hidden="true">' + esc(a.nameFa) + "</span>" : ""; }
+  function pageLink(a) { return a.slug ? '<p class="page-link"><a class="ink" href="' + pageUrl(a) + '">More about ' + esc(a.name) + "</a></p>" : ""; }
   function fact(term, text) { return text ? "<div><dt>" + term + "</dt><dd>" + esc(text) + "</dd></div>" : ""; }
 
   // Apps
@@ -30,11 +35,11 @@
     }).join("");
     return '<article class="app">' + shot +
       "<div>" +
-        '<div class="app-head"><h3>' + esc(a.name) + "</h3>" + badge(a.status) + "</div>" +
+        '<div class="app-head"><h3>' + title(a) + "</h3>" + nameFa(a) + badge(a.status) + "</div>" +
         (a.subtitle ? '<p class="subtitle">' + esc(a.subtitle) + "</p>" : "") +
         '<p class="what">' + esc(a.what) + "</p>" +
         '<dl class="facts">' + fact("For", a.forWho) + fact("Privacy", a.note) + fact("Next", a.next) + "</dl>" +
-        '<div class="actions">' + links + "</div>" +
+        '<div class="actions">' + links + "</div>" + pageLink(a) +
       "</div></article>";
   }).join("");
 
@@ -49,12 +54,13 @@
       ? '<figure class="project-shot"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" width="1080" height="1080" onerror="this.parentNode.remove()"></figure>'
       : "";
     return '<article class="project">' + shot +
-      '<div class="app-head"><h3>' + esc(p.name) + "</h3>" + badge(p.status) + "</div>" +
+      '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
       '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) +
         (p.liveStats ? '<div class="live" data-src="' + esc(p.liveStats) + '" hidden><dt>Live</dt><dd></dd></div>' : "") + "</dl>" +
       (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
-      '<a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
+      '<div class="more-row"><a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
+        (p.slug ? '<a class="more ink" href="' + pageUrl(p) + '">More about ' + esc(p.name) + "</a>" : "") + "</div>" +
       "</article>";
   }).join("");
 

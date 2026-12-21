@@ -61,7 +61,7 @@
   // ── Phone: leans slightly toward the pointer, glare follows ────
   // Only while the pointer is on the phone itself. Mouse and trackpad
   // only; off for touch and for reduced motion.
-  document.querySelectorAll(".app .phone-stage").forEach(function (card) {
+  document.querySelectorAll(".app .phone-stage, .app-hero .phone-stage").forEach(function (card) {
     var phone = card.querySelector(".phone:not(.placeholder)");
     if (!phone) return;
     var frame = 0, px = 0, py = 0;

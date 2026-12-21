@@ -10,9 +10,12 @@ Plain HTML, CSS and a little JavaScript. No build step, no framework, no trackin
 | --- | --- | --- |
 | `content.js` | **All the content**: apps, projects, the Now list, email and social links | **Yes, this is the one** |
 | `index.html` | Page layout, plus the hero, "How I build" and About text | Only to change those three sections |
-| `styles.css` | Colors, fonts, spacing | Only to change the look |
+| `styles.css` | Colors, fonts, spacing. The palette is a Persian rug: madder red, indigo, saffron, undyed wool | Only to change the look |
 | `main.js` | Turns `content.js` into the cards on the page | No |
-| `motion.js` | Small interactions: header on scroll, nav hairline, phone tilt, copy email | No |
+| `motion.js` | Small interactions: header on scroll, nav marker, phone tilt, copy email | No |
+| `rug.js` | Weaves the little rug in the hero, knot by knot. Click it for a new one | No |
+| `apps/<name>/index.html` | Each app's own page. The words come from `content.js` | No, edit `content.js` |
+| `app-page.js` | Builds those app pages from `content.js` | No |
 | `404.html` | The "page not found" page | Rarely |
 | `images/` | Screenshots, the share image (`og.png`), the phone icon | Add screenshots here |
 | `favicon.svg` | Browser tab icon | Rarely |
@@ -28,7 +31,7 @@ To test the 404 page as well, run a tiny local server from this folder:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 (press Ctrl+C in the terminal to stop it).
+Then open http://localhost:8000 (press Ctrl+C in the terminal to stop it). The app pages (`/apps/zoor/` and so on) also need this server, because they use paths from the site's root.
 
 ## Update the content
 
@@ -37,6 +40,8 @@ Open `content.js`, change the text between the quotes, save and refresh the brow
 **Update "Now" (do this monthly).** Change `updated` and the lines in `items`.
 
 **Add an app or project.** Copy a whole `{ ... },` block inside `apps` or `projects`, paste it after the last one and edit it. Every card should answer four things: what it is, who it's for, its status and one honest next step.
+
+**Give an app its own page.** Add `slug: "name"` to it in `content.js`, plus `features`, `timeline` and `nextLong` (see Zoor for the shape). Then copy the folder `apps/zoor/` to `apps/name/` and, in its `index.html`, change `data-app="zoor"`, the title, the description and the address. `nameFa` and `meaning` are optional: a Persian name shown in calligraphy, and a line on what it means.
 
 **Status** must be one of `"Live"`, `"In development"`, `"Beta"`, `"Experiment"` or `"Archived"`.
 

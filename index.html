@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amir Rouzati: small, focused apps</title>
-  <meta name="description" content="I'm Amir Rouzati. I build small, focused apps and let real users decide which ones survive. Zoor, Goftegoo and more.">
+  <meta name="description" content="I'm Amir Rouzati. I build small, focused apps: Zoor, Goftegoo and more.">
   <link rel="canonical" href="https://arouzati.github.io/">
-  <meta name="theme-color" content="#f7f3ea">
+  <meta name="theme-color" content="#F4ECDF">
 
   <!-- Open Graph: how the link looks when shared -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://arouzati.github.io/">
   <meta property="og:title" content="Amir Rouzati: small, focused apps">
-  <meta property="og:description" content="I build small, focused apps and let real users decide which ones survive.">
+  <meta property="og:description" content="I build small, focused apps: Zoor, Goftegoo and more.">
   <meta property="og:image" content="https://arouzati.github.io/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +24,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <!-- Persian calligraphy, cut down to just the letters the site uses -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&text=%20%D8%A7%D8%AA%D8%B1%D8%B2%D8%B3%D9%81%D9%84%D9%85%D9%88%DA%AF%DB%8C&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,7 +34,7 @@
 
   <div class="wrap">
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Amir Rouzati, home">Amir Rouzati</a>
+      <a class="wordmark" href="#top" aria-label="Amir Rouzati, home">Amir Rouzati <span class="fa" lang="fa" aria-hidden="true">امیر روزاتی</span></a>
       <nav aria-label="Sections">
         <ul>
           <li><a href="#apps">Apps</a></li>
@@ -46,12 +48,17 @@
     <main id="main">
       <!-- ── Hero ───────────────────────────────────────── -->
       <div class="hero" id="top">
-        <h1><span class="line"><span>I'm Amir Rouzati.</span></span> <span class="line line2"><span>I build small, focused apps.</span></span></h1>
-        <hr class="rule">
-        <p>And I let real users decide which ones survive.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#apps">See the apps</a>
-          <a class="btn btn-ghost" href="#now">Follow the build</a>
+        <div class="hero-text">
+          <p class="name-fa fa" lang="fa">امیر روزاتی</p>
+          <h1><span class="line"><span>I'm Amir Rouzati.</span></span> <span class="line line2"><span>I build small, focused apps.</span></span></h1>
+          <div class="actions">
+            <a class="btn btn-primary" href="#apps">See the apps</a>
+            <a class="btn btn-ghost" href="#now">Follow the build</a>
+          </div>
+        </div>
+        <div class="rug-wrap">
+          <button class="rug" type="button" data-rug aria-label="A small rug, woven in code. Click to weave a new one."><canvas aria-hidden="true"></canvas></button>
+          <p class="rug-note">Woven in code, knot by knot. Click it.</p>
         </div>
       </div>
 
@@ -105,6 +112,7 @@
           <div>
             <p class="eyebrow">About</p>
             <h2 id="about-title">Hi, I'm Amir.</h2>
+            <button class="rug rug-small" type="button" data-rug="tribal" aria-label="A small village rug, woven in code. Click to weave a new one."><canvas aria-hidden="true"></canvas></button>
           </div>
           <div class="about-text">
             <p>I'm based in the Chicago area. I build small, focused apps and learn in public.</p>
@@ -116,7 +124,7 @@
       <!-- ── Contact (links filled from content.js) ─────── -->
       <section id="contact" aria-labelledby="contact-title">
         <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Say hi</h2>
+        <div class="say-hi"><h2 id="contact-title">Say hi</h2><span class="fa" lang="fa" aria-hidden="true">سلام</span></div>
         <p class="contact-lead">Building something similar, or want to try an app early? Email me.</p>
         <div class="email-row" id="email-row">
           <a class="email-link ink" id="email-link" href="mailto:arouzati@gmail.com">arouzati@gmail.com</a>
@@ -131,12 +139,13 @@
 
     <footer class="site-footer">
       <span>© <span id="year">2026</span> Amir Rouzati</span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#top">Back to top <span class="up" aria-hidden="true">↑</span></a>
     </footer>
   </div>
 
   <script src="content.js" defer></script>
   <script src="main.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="rug.js" defer></script>
 </body>
 </html>
