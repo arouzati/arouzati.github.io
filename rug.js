@@ -3,7 +3,8 @@
 // click (or press Enter) to weave another. You shouldn't need to edit this file.
 //
 // Kinds, picked with the data-rug attribute:
-//   data-rug             follows the page's look (theme.js), or else the Isfahan below
+//   data-rug             follows the page's look (theme.js); clicking it moves the
+//                        whole site to the next look
 //   data-rug="isfahan"   an Isfahan carpet: fine weave, ivory field of scrolling
 //                        vines, round lobed medallion, corner quarter-medallions,
 //                        navy border of palmettes
@@ -425,8 +426,14 @@
       if (!settling) { settling = true; requestAnimationFrame(settle); }
     });
 
+    // A rug that follows the page's look moves the whole site to the next look when clicked
+    var follows = !host.getAttribute("data-rug");
     host.addEventListener("click", function () {
       seed = Math.floor(Math.random() * 1e9);
+      if (follows && window.siteLook) {
+        S = STYLES[window.siteLook.next()] || ISFAHAN;
+        size();                           // the new style may weave a finer or coarser pile
+      }
       make();
       weave();
     });
