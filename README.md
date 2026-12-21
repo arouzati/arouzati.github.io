@@ -83,7 +83,7 @@ Edit `content.js` right on GitHub (open the file, click the pencil icon, edit, *
 git add . && git commit -m "Update Now" && git push
 ```
 
-The live site updates in about a minute.
+The live site updates in about a minute. Browsers can keep the old CSS and JS files for up to 10 minutes. To make everyone get the new ones right away, raise the `?v=2` number on the file links in each page (`index.html`, `404.html` and the three `apps/<name>/index.html` pages).
 
 ## Custom domain (later)
 
