@@ -1,0 +1,31 @@
+/* Three palettes after three classic rugs, for comparing. Picked with <html data-theme="…">. */
+
+/* Nain: teal and ivory */
+html[data-theme="nain"] {
+  --wool: #F3F1EA; --field: #E7E6DD; --field-2: #DAD9CE;
+  --indigo: #133F47; --indigo-soft: #47605F;
+  --madder: #1F6470; --madder-deep: #154C56;
+  --saffron: #B9A36A; --saffron-ink: #6E5A22;
+  --walnut: #1E2B30; --rose: #7FA2A6; --line: #D2D1C4;
+  --guard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' shape-rendering='crispEdges'%3E%3Crect width='16' height='10' fill='%231F6470'/%3E%3Crect y='0' width='16' height='1' fill='%231E2B30'/%3E%3Crect y='9' width='16' height='1' fill='%231E2B30'/%3E%3Cpath fill='%23F3F1EA' d='M7 3h2v1h1v2h-1v1H7V6H6V4h1z'/%3E%3Cpath fill='%23B9A36A' d='M0 1h3v1H2v1H1v1H0zM16 1h-3v1h1v1h1v1h1zM0 9h3V8H2V7H1V6H0zM16 9h-3V8h1V7h1V6h1z'/%3E%3C/svg%3E");
+}
+
+/* Isfahan: red field, royal-blue border */
+html[data-theme="crimson"] {
+  --wool: #F6EEE2; --field: #EEE2CF; --field-2: #E4D4BA;
+  --indigo: #1B2A66; --indigo-soft: #4A5383;
+  --madder: #8C1A22; --madder-deep: #6C1219;
+  --saffron: #D4AE68; --saffron-ink: #7C5717;
+  --walnut: #2A1719; --rose: #3355B0; --line: #DCCBB0;
+  --guard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' shape-rendering='crispEdges'%3E%3Crect width='16' height='10' fill='%232A48A0'/%3E%3Crect y='0' width='16' height='1' fill='%232A1719'/%3E%3Crect y='9' width='16' height='1' fill='%232A1719'/%3E%3Cpath fill='%23D4AE68' d='M7 3h2v1h1v2h-1v1H7V6H6V4h1z'/%3E%3Cpath fill='%238C1A22' d='M0 1h3v1H2v1H1v1H0zM16 1h-3v1h1v1h1v1h1zM0 9h3V8H2V7H1V6H0zM16 9h-3V8h1V7h1V6h1z'/%3E%3C/svg%3E");
+}
+
+/* Isfahan: ivory and sky blue, star medallion */
+html[data-theme="star"] {
+  --wool: #F7F2E5; --field: #EEE7D4; --field-2: #E3D9C0;
+  --indigo: #18264A; --indigo-soft: #4A5673;
+  --madder: #2B56A8; --madder-deep: #1F428A;
+  --saffron: #8FB0DE; --saffron-ink: #2B4F8A;
+  --walnut: #1C261F; --rose: #A0502F; --line: #DBD2BB;
+  --guard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' shape-rendering='crispEdges'%3E%3Crect width='16' height='10' fill='%234670C4'/%3E%3Crect y='0' width='16' height='1' fill='%231A2248'/%3E%3Crect y='9' width='16' height='1' fill='%231A2248'/%3E%3Cpath fill='%23F7F2E5' d='M7 3h2v1h1v2h-1v1H7V6H6V4h1z'/%3E%3Cpath fill='%23A0502F' d='M0 1h3v1H2v1H1v1H0zM16 1h-3v1h1v1h1v1h1zM0 9h3V8H2V7H1V6H0zM16 9h-3V8h1V7h1V6h1z'/%3E%3C/svg%3E");
+}

@@ -2,10 +2,14 @@
 // the way a loom works. Brush one with the pointer to lift the pile;
 // click (or press Enter) to weave another. You shouldn't need to edit this file.
 //
-// Two kinds, picked with the data-rug attribute:
-//   data-rug             an Isfahan carpet: fine weave, ivory field of scrolling
+// Kinds, picked with the data-rug attribute:
+//   data-rug             follows the page's look (theme.js), or else the Isfahan below
+//   data-rug="isfahan"   an Isfahan carpet: fine weave, ivory field of scrolling
 //                        vines, round lobed medallion, corner quarter-medallions,
-//                        navy border of palmettes (the hero)
+//                        navy border of palmettes
+//   data-rug="nain" | "crimson" | "star"
+//                        star medallion on a lobed field, wide bright border, in
+//                        teal and ivory, red and royal blue, or ivory and sky blue
 //   data-rug="tribal"    a village rug: coarse knots, a diamond medallion,
 //                        a red or indigo field, a running-diamond border
 // data-seed="anything" always weaves the same rug for that word.
@@ -175,6 +179,136 @@
     },
   };
 
+  // ── Medallion carpets: star medallion on a lobed field, wide bright border ──
+  // One composition, three colourings, after three classic city rugs:
+  //   data-rug="nain"     teal field in an ivory surround, ivory border (Nain)
+  //   data-rug="crimson"  red field, royal-blue border (Isfahan)
+  //   data-rug="star"     ivory field, sky-blue border, dark star medallion (Isfahan)
+  function medallion(P) {
+    return {
+      cols: 69, rows: 103, line: 0.1, brushR: 4.5, dur: 1700,
+      design: function (seed) {
+        var COLS = 69, ROWS = 103, CX = 34, CY = 51, IN = 15;
+        var HW = CX - IN + 0.5, HH = CY - IN + 0.5;
+        var D = P.dyes, r = rng(seed);
+        var points = [8, 12, 16][Math.floor(r() * 3)];     // star medallion points
+        var MR = 11 + Math.floor(r() * 3);                   // medallion radius
+        var scal = [18, 22, 26][Math.floor(r() * 3)];       // scallops on the field's edge
+        var FP = [6, 7][Math.floor(r() * 2)];               // flower repeat
+        var A = 1 + r() * 0.8;
+        var B = [11, 13][Math.floor(r() * 2)];              // border palmette repeat
+
+        return grid(COLS, ROWS, function (x, y) { return D[knot(x, y)]; });
+
+        function knot(x, y) {
+          var edge = Math.min(x, y, COLS - 1 - x, ROWS - 1 - y);
+          var horiz = Math.min(y, ROWS - 1 - y) <= Math.min(x, COLS - 1 - x);
+          var t = horiz ? Math.abs(x - CX) : Math.abs(y - CY);
+          if (edge === 0 || edge === 2 || edge === 12 || edge === 14) return "dark";
+          if (edge === 1) return t % 3 < 1 ? P.guardB : P.guardA;
+          if (edge === 13) return t % 3 < 1 ? P.guardA : P.guardB;
+          if (edge >= 3 && edge <= 11) return border(edge - 7, t);
+          return field(x - CX, y - CY);
+        }
+
+        // Wide main border: palmettes alternating with rosettes on a running vine
+        function border(c, t) {
+          var a = ((t % B) + B) % B - B / 2;
+          var phi = Math.atan2(c, a);
+          var dp = Math.hypot(a / 3.2, c / 3.3);
+          if (dp < 1 + 0.18 * Math.cos(phi * 6)) return dp < 0.35 ? P.b.core : dp < 0.7 ? P.b.palm2 : P.b.palm;
+          var dr = Math.hypot(Math.abs(a) - B / 2, c);
+          if (dr < 0.9) return P.b.core;
+          if (dr < 2.2 * (0.75 + 0.25 * Math.cos(5 * Math.atan2(c, Math.abs(a) - B / 2)))) return P.b.palm2;
+          if (Math.abs(c - 3 * Math.sin(Math.PI * a / (B / 2))) < 0.6) return P.b.vine;
+          if ((Math.abs(a) + Math.abs(c) * 3) % 7 === 0 && Math.abs(c) < 4) return P.b.leaf;
+          return P.b.ground;
+        }
+
+        function flowers(fx, fy, S) {
+          var hx = Math.floor(fx / FP) * FP + FP / 2, hy = Math.floor(fy / FP) * FP + FP / 2;
+          var dr = Math.hypot(fx - hx, fy - hy), pr = Math.atan2(fy - hy, fx - hx);
+          if (dr < 0.8) return S.core;
+          if (dr < 1.9 * (0.7 + 0.3 * Math.cos(5 * pr))) return S.flower;
+          var cx = Math.round(fx / FP) * FP, cy = Math.round(fy / FP) * FP;
+          if (Math.hypot(fx - cx, fy - cy) < 1.1) return S.bud;
+          var my = ((fy % FP) + FP) % FP - FP / 2;
+          if (Math.abs(my - A * Math.sin(2 * Math.PI * fx / FP)) < 0.5) return S.stem;
+          return S.ground;
+        }
+
+        function field(u, v) {
+          var fx = Math.abs(u), fy = Math.abs(v), th = Math.atan2(v, u);
+
+          // Star medallion
+          var rr = Math.hypot(u, v * 0.86);
+          var star = MR * (0.6 + 0.4 * Math.pow(Math.abs(Math.cos(points / 2 * th)), 1.3));
+          if (rr < star + 1.1) {
+            if (rr >= star) return P.m.edge;
+            if (rr < 1.2) return P.m.core;
+            if (rr < 2.6) return P.m.ring;
+            if (rr < MR * 0.5) return (Math.round(fx) + Math.round(fy)) % 3 === 0 ? P.m.dot : P.m.inner;
+            if (rr < MR * 0.58) return P.m.ring;
+            return (Math.round(fx) * 3 + Math.round(fy)) % 5 === 0 ? P.m.dot : P.m.star;
+          }
+          // Pendants on the long axis
+          var py = fy - (MR * 1.16 + 4), dp = Math.hypot(fx / 2.6, py / 2.2);
+          if (dp < 1) return dp < 0.45 ? P.m.core : P.m.star;
+          if (dp < 1.25) return P.m.edge;
+          if (fx < 0.6 && fy > MR && fy < MR * 1.16 + 3) return P.m.edge;
+
+          // Lobed field (the big shaped centre) and the surround outside it
+          var q = Math.hypot(u / (HW + 2.5), v / (HH + 3.5));
+          var lobe = 1 - 0.05 * Math.abs(Math.cos(scal / 2 * th));
+          if (q < 0.95 * lobe) return flowers(fx, fy, P.c);
+          if (q < 1.0 * lobe) return P.outline;
+          // Corner quarter-medallions in the surround
+          var dl = Math.hypot((HW - fx) / 9, (HH - fy) / 11);
+          if (dl < 1) return dl > 0.86 ? P.outline : flowers(fx, fy, P.k);
+          return flowers(fx + 3, fy + 3, P.s);
+        }
+      },
+    };
+  }
+
+  var NAIN = medallion({
+    dyes: { ivory: [241, 236, 222], teal: [32, 96, 106], deep: [21, 66, 76], silver: [178, 180, 172],
+      navy: [38, 50, 78], sand: [200, 178, 132], rose: [170, 96, 92], dark: [30, 40, 44] },
+    guardA: "teal", guardB: "ivory",
+    b: { ground: "ivory", palm: "teal", palm2: "silver", core: "navy", vine: "teal", leaf: "sand" },
+    outline: "silver",
+    c: { ground: "teal", flower: "ivory", bud: "silver", core: "rose", stem: "deep" },
+    s: { ground: "ivory", flower: "teal", bud: "silver", core: "navy", stem: "silver" },
+    k: { ground: "teal", flower: "ivory", bud: "silver", core: "sand", stem: "deep" },
+    m: { edge: "teal", star: "ivory", inner: "ivory", ring: "teal", dot: "navy", core: "rose" },
+  });
+
+  var CRIMSON = medallion({
+    dyes: { red: [128, 26, 32], deep: [96, 18, 26], royal: [42, 72, 160], navy: [24, 34, 82],
+      ivory: [238, 226, 200], sand: [205, 178, 124], sky: [120, 150, 205], dark: [36, 22, 24] },
+    guardA: "ivory", guardB: "red",
+    b: { ground: "royal", palm: "ivory", palm2: "red", core: "sand", vine: "sky", leaf: "sand" },
+    outline: "ivory",
+    c: { ground: "red", flower: "ivory", bud: "sky", core: "royal", stem: "sand" },
+    s: { ground: "ivory", flower: "royal", bud: "red", core: "sand", stem: "sky" },
+    k: { ground: "royal", flower: "ivory", bud: "sky", core: "red", stem: "navy" },
+    m: { edge: "navy", star: "royal", inner: "sand", ring: "ivory", dot: "sky", core: "red" },
+  });
+
+  var STAR = medallion({
+    dyes: { ivory: [240, 232, 210], sky: [70, 112, 196], navy: [26, 34, 72], ink: [28, 38, 30],
+      olive: [128, 128, 82], rust: [150, 70, 46], pale: [168, 190, 222], dark: [22, 26, 34] },
+    guardA: "navy", guardB: "ivory",
+    b: { ground: "sky", palm: "ivory", palm2: "navy", core: "rust", vine: "pale", leaf: "olive" },
+    outline: "navy",
+    c: { ground: "ivory", flower: "sky", bud: "olive", core: "rust", stem: "pale" },
+    s: { ground: "navy", flower: "ivory", bud: "sky", core: "rust", stem: "sky" },
+    k: { ground: "sky", flower: "ivory", bud: "navy", core: "rust", stem: "navy" },
+    m: { edge: "ink", star: "ink", inner: "sky", ring: "ivory", dot: "olive", core: "rust" },
+  });
+
+  var STYLES = { isfahan: ISFAHAN, tribal: TRIBAL, nain: NAIN, crimson: CRIMSON, star: STAR };
+
   function grid(cols, rows, f) {
     var g = [];
     for (var y = 0; y < rows; y++) { var row = []; for (var x = 0; x < cols; x++) row.push(f(x, y)); g.push(row); }
@@ -183,7 +317,8 @@
 
   // ── One rug on the page ─────────────────────────────────────────
   function Rug(host) {
-    var S = host.getAttribute("data-rug") === "tribal" ? TRIBAL : ISFAHAN;
+    // An unnamed rug follows the page's theme (html data-theme), if it has one
+    var S = STYLES[host.getAttribute("data-rug") || document.documentElement.getAttribute("data-theme")] || ISFAHAN;
     var COLS = S.cols, ROWS = S.rows;
     var canvas = host.querySelector("canvas");
     var ctx = canvas.getContext("2d");

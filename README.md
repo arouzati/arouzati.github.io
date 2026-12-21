@@ -14,6 +14,8 @@ Plain HTML, CSS and a little JavaScript. No build step, no framework, no trackin
 | `main.js` | Turns `content.js` into the cards on the page | No |
 | `motion.js` | Small interactions: header on scroll, nav marker, phone tilt, copy email | No |
 | `rug.js` | Weaves the little rug in the hero, knot by knot. Click it for a new one | No |
+| `themes.css` | Three more palettes, after three classic rugs: Nain (teal and ivory), Isfahan red, Isfahan star (ivory and sky blue) | Only to change the look |
+| `theme.js` | Picks one of the four looks for each visit. Preview one with `?theme=isfahan`, `nain`, `crimson` or `star` | No |
 | `apps/<name>/index.html` | Each app's own page. The words come from `content.js` | No, edit `content.js` |
 | `app-page.js` | Builds those app pages from `content.js` | No |
 | `404.html` | The "page not found" page | Rarely |
