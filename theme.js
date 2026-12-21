@@ -3,6 +3,11 @@
 // choice holds while the visitor moves between pages.
 // Preview one with ?theme=isfahan | nain | crimson | star
 (function () {
+  // How a visit starts. Clicking the rug changes the look either way.
+  //   "isfahan"  every visit opens in the Isfahan look
+  //   "rotate"   each visit opens in a different look from the visitor's last one
+  var START = "isfahan";
+
   var looks = ["isfahan", "nain", "crimson", "star"];
   var wool = { isfahan: "#F4ECDF", nain: "#F3F1EA", crimson: "#F6EEE2", star: "#F7F2E5" };
   var root = document.documentElement;
@@ -16,6 +21,13 @@
 
   var pick = new URLSearchParams(location.search).get("theme");
   if (looks.indexOf(pick) < 0) { try { pick = sessionStorage.getItem("look"); } catch (e) {} }
+  if (looks.indexOf(pick) < 0 && START === "rotate") {
+    var last = null;
+    try { last = localStorage.getItem("look"); } catch (e) {}
+    var choices = looks.filter(function (l) { return l !== last; });
+    pick = choices[Math.floor(Math.random() * choices.length)];
+    try { localStorage.setItem("look", pick); } catch (e) {}
+  }
   if (looks.indexOf(pick) < 0) pick = "isfahan";
   apply(pick);
 
