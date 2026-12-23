@@ -33,7 +33,7 @@
   var links = app.links || (app.url ? [{ label: app.linkLabel || "View on GitHub", url: app.url, primary: true }] : []);
 
   var picture = app.screenshot
-    ? '<div class="phone-stage"><div class="phone"><img src="/' + esc(app.screenshot) + '" alt="' + esc(app.screenshotAlt) + '" fetchpriority="high" width="320" height="640"></div></div>'
+    ? '<div class="phone-stage"><div class="phone" data-app="' + esc(slug) + '"><img src="/' + esc(app.screenshot) + '" alt="' + esc(app.screenshotAlt) + '" fetchpriority="high" width="320" height="640"></div></div>'
     : '<div class="rug-wrap"><button class="rug" type="button" data-rug data-seed="' + esc(slug) + '" aria-label="A small rug woven for ' + esc(app.name) + '. Click to weave a new one."><canvas aria-hidden="true"></canvas></button></div>';
 
   var html =

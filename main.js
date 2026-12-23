@@ -28,7 +28,7 @@
     // The first screenshot is the largest thing on the first screen: fetch it first, lazy-load the rest
     var load = i === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
     var shot = a.screenshot
-      ? '<div class="phone-stage"><div class="phone"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" ' + load + ' width="320" height="640"></div></div>'
+      ? '<div class="phone-stage"><div class="phone" data-app="' + esc(a.slug) + '"><img src="' + esc(a.screenshot) + '" alt="' + esc(a.screenshotAlt) + '" ' + load + ' width="320" height="640"></div></div>'
       : '<div class="phone placeholder" role="img" aria-label="Screenshot not available yet"><div><strong>Screenshot coming</strong>when it\'s ready to show</div></div>';
     var links = (a.links || []).map(function (l) {
       return '<a class="btn btn-small ' + (l.primary ? "btn-primary" : "btn-ghost") + '" ' + linkAttrs(l.url) + ">" + esc(l.label) + (isExternal(l.url) ? ARROW : "") + "</a>";

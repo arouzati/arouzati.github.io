@@ -430,12 +430,13 @@
     var follows = !host.getAttribute("data-rug");
     host.addEventListener("click", function () {
       seed = Math.floor(Math.random() * 1e9);
-      if (follows && window.siteLook) {
-        S = STYLES[window.siteLook.next()] || ISFAHAN;
+      if (!follows || !window.siteLook) { make(); weave(); return; }
+      window.siteLook.next(host, function (look) {
+        S = STYLES[look] || ISFAHAN;
+        make();
         size();                           // the new style may weave a finer or coarser pile
-      }
-      make();
-      weave();
+        weave();
+      });
     });
 
     make();

@@ -165,7 +165,16 @@ a, button { outline: 2.5px solid transparent; outline-offset: 8px; transition: o
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 .line > span { animation: line-up .9s var(--ease-out) both; }
   .hero h1 .line2 > span { animation-delay: .08s; }
-  .hero .name-fa { animation: settle .8s var(--ease-out) both; }
+  /* The Persian name is written right to left, like a pen crossing the page.
+     It waits for the calligraphy font (theme.js adds .pen-ready). */
+  .hero .name-fa {
+    width: fit-content; padding: 0 .3em; margin-left: -.3em;
+    -webkit-mask: linear-gradient(to left, #000 0 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
+    mask: linear-gradient(to left, #000 0 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
+    animation: write 2.2s cubic-bezier(.45, .05, .4, 1) .15s both paused;
+  }
+  .pen-ready .hero .name-fa { animation-play-state: running; }
+  @keyframes write { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
   .hero-text > p:not(.name-fa), .hero-text > .actions { animation: settle .6s var(--ease-out) .35s both; }
   .rug-note { animation: settle .6s var(--ease-out) 1.3s both; }
   @keyframes line-up { from { transform: translateY(108%); } }
@@ -246,19 +255,25 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 900ms var(--spring), box-shadow 900ms var(--ease-out);
 }
-.phone::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 25px;
-  background: radial-gradient(120% 70% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 55%);
-  opacity: 0; transition: opacity 700ms var(--ease-out);
-}
 .phone.is-tilting { transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out); }
-.phone.is-tilting::after { opacity: 1; }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The tour: motion.js stacks the app's other screens here and clicks through them */
+.phone-tour { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none; }
+.tour-step { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms ease; }
+.tour-step.is-on { opacity: 1; transition-duration: 180ms; }
+.phone .tour-step.scrolls .tour-page { height: auto; transition: transform 0s linear 260ms; }
+.phone .tour-step.is-scrolled .tour-page { transform: translateY(calc(-100% + 100cqh)); transition: transform 2.4s var(--ease-in-out); }
+.phone .tour-bar { position: absolute; left: 0; bottom: 0; height: auto; }
+.tour-tap {
+  position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; opacity: 0;
+  background: rgba(255, 255, 255, .5); border: 1.5px solid rgba(20, 20, 20, .45); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7);
+}
+.tour-tap.is-tapping { animation: tap 620ms var(--ease-out); }
+@keyframes tap { 0% { opacity: 0; transform: scale(1.7); } 45% { opacity: 1; transform: scale(1); } 65% { opacity: 1; transform: scale(.78); } 100% { opacity: 0; transform: scale(1.25); } }
 .phone.placeholder {
   border: 2px dashed var(--line); background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(156, 42, 34, .06) 12px 24px);
   box-shadow: none; display: grid; place-items: center; text-align: center; color: var(--indigo-soft); font-size: 14px; padding: 20px; transform: none;
 }
-.phone.placeholder::after { display: none; }
 .phone.placeholder strong { display: block; font: 400 22px/1.1 var(--display); color: var(--indigo); margin-bottom: 6px; }
 
 .app-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -400,7 +415,6 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 /* ── Reduced motion: keep colour feedback, drop movement ───────── */
 @media (prefers-reduced-motion: reduce) {
   .phone { transform: none !important; }
-  .phone::after { display: none; }
   .btn:active, .socials a:active, .copy-btn:active, .rug:hover, .rug:active { transform: none; }
   .arr > span, .up, .nav-ink { transition: none; }
   a:hover .arr > span, .site-footer a:hover .up { transform: none; }

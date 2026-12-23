@@ -58,7 +58,7 @@
     window.addEventListener("resize", function () { place(current); });
   }
 
-  // ── Phone: leans slightly toward the pointer, glare follows ────
+  // ── Phone: leans slightly toward the pointer ───────────────
   // Only while the pointer is on the phone itself. Mouse and trackpad
   // only; off for touch and for reduced motion.
   document.querySelectorAll(".app .phone-stage, .app-hero .phone-stage").forEach(function (card) {
@@ -76,8 +76,6 @@
       phone.style.setProperty("--ry", (nx * MAX).toFixed(2) + "deg");
       phone.style.setProperty("--rx", (-ny * MAX * 0.7).toFixed(2) + "deg");
       phone.style.setProperty("--ry-n", nx.toFixed(3));
-      phone.style.setProperty("--gx", (50 + nx * 60).toFixed(1) + "%");
-      phone.style.setProperty("--gy", (20 + ny * 40).toFixed(1) + "%");
     }
     card.addEventListener("pointermove", function (e) {
       if (!finePointer.matches || reduce.matches || e.pointerType !== "mouse") return;
@@ -90,6 +88,94 @@
       phone.classList.remove("is-tilting");
       ["--rx", "--ry", "--ry-n"].forEach(function (p) { phone.style.removeProperty(p); });
     });
+  });
+
+  // ── Phone tour: hover (or tap) and the phone clicks through the app ─
+  // The screens and taps come from each app's "tour" in content.js.
+  // It loops until the pointer leaves, a second tap, or the phone scrolls away.
+  var apps = (window.SITE && window.SITE.apps) || [];
+  document.querySelectorAll(".phone[data-app]").forEach(function (phone) {
+    var app = apps.filter(function (a) { return a.slug === phone.getAttribute("data-app"); })[0];
+    if (!app || !app.tour || !("IntersectionObserver" in window)) return;
+    var root = phone.querySelector("img").src.replace(/images\/[^/]*$/, "");
+    var steps = null, dot = null, run = 0;   // run changes whenever the tour starts or stops
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var image = function (src, cls) {
+      var i = new Image(); i.src = root + src; i.alt = ""; i.className = cls; return i;
+    };
+
+    // Waits for an image, asking again if it failed to load (a dropped connection on a phone,
+    // say). False if it's still missing after three tries. decode() only smooths the first
+    // paint and can reject for an image that is fine, so its result is ignored.
+    async function ready(img) {
+      for (var tries = 0; tries < 3; tries++) {
+        if (!img.complete) await new Promise(function (r) { img.onload = img.onerror = r; });
+        if (img.naturalWidth) { await img.decode().catch(function () {}); return true; }
+        await wait(300 * (tries + 1));
+        img.src = img.src.replace(/\?.*$/, "") + "?retry=" + (tries + 1);
+      }
+      return false;
+    }
+
+    // Screens load only once the phone is nearly in view
+    function build() {
+      var layer = document.createElement("div");
+      layer.className = "phone-tour"; layer.setAttribute("aria-hidden", "true");
+      steps = app.tour.map(function (t) {
+        if (!t.show) return { t: t };
+        var el = document.createElement("div"), page = image(t.show, "tour-page");
+        el.className = "tour-step" + (t.scroll ? " scrolls" : "");
+        el.appendChild(page);
+        if (t.bar) el.appendChild(image(t.bar, "tour-bar"));
+        layer.appendChild(el);
+        return { t: t, el: el, page: page, bar: el.querySelector(".tour-bar") };
+      });
+      dot = document.createElement("span"); dot.className = "tour-tap";
+      layer.appendChild(dot);
+      phone.appendChild(layer);
+    }
+    function clear() {
+      steps.forEach(function (s) { if (s.el) s.el.classList.remove("is-on", "is-scrolled"); });
+      dot.classList.remove("is-tapping");
+    }
+    async function play() {
+      if (!steps || reduce.matches) return;
+      var me = ++run, live = function () { return me === run; };
+      await wait(350);                        // a pointer just passing by doesn't start it
+      while (live()) {
+        for (var i = 0; i < steps.length; i++) {
+          var s = steps[i];
+          if (s.page && !((await ready(s.page)) && (!s.bar || await ready(s.bar)))) { if (live()) stop(); return; }
+          if (!live()) return;
+          if (s.t.tap) {
+            dot.style.left = s.t.tap[0] + "%"; dot.style.top = s.t.tap[1] + "%";
+            dot.classList.remove("is-tapping"); void dot.offsetWidth; dot.classList.add("is-tapping");
+            await wait(420);
+            if (!live()) return;
+          }
+          if (!s.el) { clear(); await wait(1600); continue; }   // back to the first screen
+          s.el.classList.add("is-on");
+          if (s.t.scroll) {
+            await wait(700); if (!live()) return;
+            s.el.classList.add("is-scrolled"); await wait(2500);
+          }
+          await wait(s.t.hold || 1500);
+          if (!live()) return;
+        }
+      }
+    }
+    function stop() { run++; if (steps) clear(); }
+
+    var on = false, touch = false;
+    phone.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") play(); });
+    phone.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") stop(); });
+    phone.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
+    phone.addEventListener("click", function () { if (!touch) return; on = !on; if (on) play(); else stop(); });
+    new IntersectionObserver(function (es) {
+      var near = es[es.length - 1].isIntersecting;
+      if (near && !steps) build();
+      if (!near && steps) { on = false; stop(); }
+    }, { rootMargin: "200px" }).observe(phone);
   });
 
   // ── Email: a quiet "Copy" beside the address ───────────────────

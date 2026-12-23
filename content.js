@@ -27,8 +27,18 @@ window.SITE = {
       what: "One fast place to log a full gym session: lifting, cardio and mobility.",
       forWho: "People who want their whole workout in one log.",
       next: "A native iOS version.",
-      screenshot: "images/zoor-dashboard.webp",
-      screenshotAlt: "Zoor's dashboard on a phone: weekly targets for muscle groups, sets and exercises, and the next planned workout, Day A – Squat.",
+      screenshot: "images/zoor-today.webp",
+      // Hover or tap the phone and it clicks through these screens, starting from the screenshot above.
+      // tap: where the finger lands on the screen before, in % from the left and top. show: the screen that opens.
+      // Optional: hold (ms to stay), scroll (show is a tall image; bar is the tab bar that stays put).
+      tour: [
+        { tap: [30.7, 95.7], show: "images/tour/zoor-train.webp", scroll: true, bar: "images/tour/zoor-train-bar.webp" },
+        { tap: [50, 21], show: "images/tour/zoor-day.webp" },
+        { tap: [50, 86.4], show: "images/tour/zoor-workout.webp" },
+        { tap: [89.9, 50.4], show: "images/tour/zoor-logged.webp", hold: 2400 },
+        { tap: [11.5, 95.7] },
+      ],
+      screenshotAlt: "Zoor's Today screen on a phone: this week's miles, lifts and mobility minutes, the next planned workout, Day A - Squat, and buttons to log a run or mobility.",
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
         { label: "Source", url: "https://github.com/arouzati/lift-log" },
@@ -63,8 +73,19 @@ window.SITE = {
       forWho: "Families who move between Persian and English.",
       note: "It records only with everyone's explicit consent.",
       next: "Not public yet. Email me to hear when it's ready.",
-      screenshot: "images/goftegoo-translate.webp",
-      screenshotAlt: "Goftegoo's Translate tab on a phone: a Persian message shown in Persian script, Finglish and English, with a note explaining the idiom \"delam barat tang shode\", and a large Tap to talk button.",
+      screenshot: "images/goftegoo-clips.webp",
+      screenshotAlt: "Goftegoo's Clips tab on a phone: a Persian message shown in Persian script, Finglish and English, with a note explaining the idiom \"delam barat tang shode\", and a gold Tap to talk button.",
+      tour: [
+        { tap: [13.7, 96.1], show: "images/tour/goftegoo-live-0.webp", hold: 1300 },
+        { tap: [50, 80.4], show: "images/tour/goftegoo-live-1.webp" },
+        { show: "images/tour/goftegoo-live-2.webp" },
+        { show: "images/tour/goftegoo-live-3.webp" },
+        { show: "images/tour/goftegoo-live-4.webp" },
+        { tap: [50, 80.4], show: "images/tour/goftegoo-live-5.webp", hold: 2000 },
+        { tap: [62.1, 96.1], show: "images/tour/goftegoo-learn.webp" },
+        { tap: [50, 31.4], show: "images/tour/goftegoo-flip.webp", hold: 2400 },
+        { tap: [37.9, 96.1] },
+      ],
       links: [
         { label: "Follow the build", url: "mailto:arouzati@gmail.com?subject=Goftegoo", primary: true },
       ],
