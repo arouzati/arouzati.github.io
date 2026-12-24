@@ -27,18 +27,23 @@ window.SITE = {
       what: "One fast place to log a full gym session: lifting, cardio and mobility.",
       forWho: "People who want their whole workout in one log.",
       next: "A native iOS version.",
-      screenshot: "images/zoor-today.webp",
+      screenshot: "images/zoor-today-v31.webp",
       // Hover or tap the phone and it clicks through these screens, starting from the screenshot above.
       // tap: where the finger lands on the screen before, in % from the left and top. show: the screen that opens.
       // Optional: hold (ms to stay), scroll (show is a tall image; bar is the tab bar that stays put).
+      // A step with no show goes back to the first screen.
       tour: [
-        { tap: [30.7, 95.7], show: "images/tour/zoor-train.webp", scroll: true, bar: "images/tour/zoor-train-bar.webp" },
-        { tap: [50, 21], show: "images/tour/zoor-day.webp" },
-        { tap: [50, 86.4], show: "images/tour/zoor-workout.webp" },
-        { tap: [89.9, 50.4], show: "images/tour/zoor-logged.webp", hold: 2400 },
+        { tap: [77.6, 48.8], show: "images/tour/zoor-run-start-v31.webp" },
+        { show: "images/tour/zoor-run-v31.webp", hold: 2000 },
+        {},
+        { show: "images/tour/zoor-today-all-v31.webp", scroll: true, bar: "images/tour/zoor-today-bar-v31.webp" },
+        { tap: [30.7, 95.7], show: "images/tour/zoor-train-v31.webp", scroll: true, bar: "images/tour/zoor-train-bar-v31.webp" },
+        { tap: [50, 21.1], show: "images/tour/zoor-day-v31.webp" },
+        { tap: [50, 86.4], show: "images/tour/zoor-workout-v31.webp" },
+        { tap: [89.9, 50.4], show: "images/tour/zoor-logged-v31.webp", hold: 2400 },
         { tap: [11.5, 95.7] },
       ],
-      screenshotAlt: "Zoor's Today screen on a phone: this week's miles, lifts and mobility minutes, the next planned workout, Day A - Squat, and buttons to log a run or mobility.",
+      screenshotAlt: "Zoor's Today screen on a phone: week 1 of 42, an easy 15 minute run with a gold Start button, 10 minutes of mobility, and this week's running.",
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
         { label: "Source", url: "https://github.com/arouzati/lift-log" },
