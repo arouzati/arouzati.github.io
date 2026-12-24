@@ -54,6 +54,8 @@ Open `content.js`, change the text between the quotes, save and refresh the brow
 
 With `screenshot: ""` the card shows a "Screenshot coming" placeholder. Never use a mock-up in its place.
 
+**Live totals card.** QuietSync's card draws itself from the real totals at `liveStats`, and stays hidden until they reach `liveStatsFrom` ad breaks (50). To preview it with sample numbers, open `http://localhost:8765/?stats=sample`.
+
 **Add a picture to a project card.** Projects can have an optional square image (`image` and `imageAlt`), shown at the top of the card. Use `image: ""` for none. If the file is missing, the card simply shows no picture.
 
 **Common mistake.** If the cards disappear, a comma or quote is missing in `content.js`. Open the page, right-click > Inspect > Console, and the error names the line.

@@ -53,28 +53,51 @@
     var shot = p.image
       ? '<figure class="project-shot"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" width="1080" height="1080" onerror="this.parentNode.remove()"></figure>'
       : "";
-    return '<article class="project">' + shot +
+    // A card drawn from live totals. Stays hidden until they load and pass liveStatsFrom.
+    var stats = p.liveStats
+      ? '<div class="stats" role="group" aria-label="' + esc(p.name) + ' so far" data-src="' + esc(p.liveStats) + '" data-from="' + (Number(p.liveStatsFrom) || 1) + '" hidden></div>'
+      : "";
+    return '<article class="project">' + shot + stats +
       '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
-      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) +
-        (p.liveStats ? '<div class="live" data-src="' + esc(p.liveStats) + '" hidden><dt>Live</dt><dd></dd></div>' : "") + "</dl>" +
+      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
       (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
       '<div class="more-row"><a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
         (p.slug ? '<a class="more ink" href="' + pageUrl(p) + '">More about ' + esc(p.name) + "</a>" : "") + "</div>" +
       "</article>";
   }).join("");
 
-  // Live totals (e.g. QuietSync's relay). Shown only when the fetch works and there's something to count.
-  Array.prototype.forEach.call(document.querySelectorAll(".live[data-src]"), function (row) {
-    fetch(row.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (d) {
+  // Live totals (e.g. QuietSync's relay), drawn as a card once there are enough to show.
+  function count(x) { return (Number(x) || 0).toLocaleString("en-US"); }
+  function quietTime(seconds) {
+    var m = Math.round((Number(seconds) || 0) / 60), h = Math.floor(m / 60);
+    if (!h) return m + " min";
+    return count(h) + " hr" + (m % 60 ? " " + (m % 60) + " min" : "");
+  }
+  // On this computer only, ?stats=sample shows the card with made-up numbers, labelled as a sample.
+  var sample = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]stats=sample\b/.test(location.search)
+    ? { people: 9, breaks: 68, seconds: 6120, services: { Netflix: 31, Hulu: 22, "Prime Video": 9, "HBO Max": 6 } }
+    : null;
+  Array.prototype.forEach.call(document.querySelectorAll(".stats[data-src]"), function (card) {
+    var totals = sample
+      ? Promise.resolve({ allTime: sample })
+      : fetch(card.getAttribute("data-src")).then(function (r) { return r.json(); });
+    totals.then(function (d) {
       var t = d && d.allTime;
-      if (!t || !t.people || !t.breaks) return;
-      var mins = Math.round(t.seconds / 60);
-      var quiet = mins < 60 ? mins + (mins === 1 ? " minute" : " minutes") : Math.round(mins / 60) + (Math.round(mins / 60) === 1 ? " hour" : " hours");
-      var n = function (x) { return Number(x).toLocaleString("en-US"); };
-      row.querySelector("dd").textContent = n(t.people) + (t.people === 1 ? " person" : " people") + " · " +
-        n(t.breaks) + (t.breaks === 1 ? " ad break" : " ad breaks") + " muted · " + quiet + " of quiet";
-      row.hidden = false;
+      if (!t || !(t.breaks >= Number(card.getAttribute("data-from")))) return;
+      var services = Object.keys(t.services || {})
+        .map(function (k) { return [k, Number(t.services[k]) || 0]; })
+        .filter(function (x) { return x[1] > 0; })
+        .sort(function (x, y) { return y[1] - x[1]; });
+      var most = services.length ? services[0][1] : 1;
+      card.innerHTML =
+        '<p class="stats-main"><strong>' + count(t.breaks) + "</strong> ad breaks muted</p>" +
+        '<p class="stats-quiet">' + quietTime(t.seconds) + " of quiet</p>" +
+        '<ul class="stats-services">' + services.map(function (x) {
+          return "<li><span>" + esc(x[0]) + '</span><i aria-hidden="true"><b style="width:' + (x[1] / most * 100).toFixed(1) + '%"></b></i><span class="n">' + count(x[1]) + "</span></li>";
+        }).join("") + "</ul>" +
+        '<p class="stats-foot">' + (sample ? "Sample numbers, for preview only" : "From " + count(t.people) + (t.people === 1 ? " person" : " people") + " sharing their counts") + "</p>";
+      card.hidden = false;
     }).catch(function () {});
   });
 
