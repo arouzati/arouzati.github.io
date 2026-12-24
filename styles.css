@@ -249,21 +249,23 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 .app { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px; }
 .phone-stage { perspective: 900px; }
 .phone {
-  position: relative; width: 100%; max-width: 270px; aspect-ratio: 1 / 2; margin: 0 auto;
+  position: relative; width: 100%; max-width: 270px; margin: 0 auto;
   border: 9px solid var(--walnut); border-radius: 34px; overflow: hidden; background: var(--walnut);
   box-shadow: 0 26px 44px -26px rgba(58, 36, 28, .7);
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 900ms var(--spring), box-shadow 900ms var(--ease-out);
 }
 .phone.is-tilting { transition: transform 160ms var(--ease-out), box-shadow 400ms var(--ease-out); }
-.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* The picture sets the screen's size and the frame wraps it. (Sizing the frame instead made
+   Safari draw the picture as tall as the whole phone, which cropped it.) */
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; }
 /* The tour: motion.js stacks the app's other screens here and clicks through them */
 .phone-tour { position: absolute; inset: 0; overflow: hidden; container-type: size; pointer-events: none; }
 .tour-step { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms ease; }
 .tour-step.is-on { opacity: 1; transition-duration: 180ms; }
-.phone .tour-step.scrolls .tour-page { height: auto; transition: transform 0s linear 260ms; }
+.phone .tour-step.scrolls .tour-page { aspect-ratio: auto; transition: transform 0s linear 260ms; }
 .phone .tour-step.is-scrolled .tour-page { transform: translateY(calc(-100% + 100cqh)); transition: transform 2.4s var(--ease-in-out); }
-.phone .tour-bar { position: absolute; left: 0; bottom: 0; height: auto; }
+.phone .tour-bar { position: absolute; left: 0; bottom: 0; aspect-ratio: auto; }
 .tour-tap {
   position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; opacity: 0;
   background: rgba(255, 255, 255, .5); border: 1.5px solid rgba(20, 20, 20, .45); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7);
@@ -271,6 +273,7 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 .tour-tap.is-tapping { animation: tap 620ms var(--ease-out); }
 @keyframes tap { 0% { opacity: 0; transform: scale(1.7); } 45% { opacity: 1; transform: scale(1); } 65% { opacity: 1; transform: scale(.78); } 100% { opacity: 0; transform: scale(1.25); } }
 .phone.placeholder {
+  aspect-ratio: 1 / 2;
   border: 2px dashed var(--line); background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(156, 42, 34, .06) 12px 24px);
   box-shadow: none; display: grid; place-items: center; text-align: center; color: var(--indigo-soft); font-size: 14px; padding: 20px; transform: none;
 }
