@@ -41,7 +41,7 @@ Open `content.js`, change the text between the quotes, save and refresh the brow
 
 **Update "Now" (do this monthly).** Change `updated` and the lines in `items`.
 
-**Add an app or project.** Copy a whole `{ ... },` block inside `apps` or `projects`, paste it after the last one and edit it. Every card should answer four things: what it is, who it's for, its status and one honest next step.
+**Add an app or project.** Copy a whole `{ ... },` block inside `apps`, `extensions` or `projects`, paste it after the last one and edit it. Every card should answer four things: what it is, who it's for, its status and one honest next step.
 
 **Give an app its own page.** Add `slug: "name"` to it in `content.js`, plus `features`, `timeline` and `nextLong` (see Zoor for the shape). Then copy the folder `apps/zoor/` to `apps/name/` and, in its `index.html`, change `data-app="zoor"`, the title, the description and the address. `nameFa` and `meaning` are optional: a Persian name shown in calligraphy, and a line on what it means.
 

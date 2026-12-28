@@ -219,3 +219,12 @@
     row.appendChild(status);
   }
 })();
+
+// QuietSync's browser window: hover (or tap on a phone) to bring the show and its sound back.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".browser"), function (b) {
+    b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") b.classList.add("is-show"); });
+    b.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") b.classList.remove("is-show"); });
+    b.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") b.classList.toggle("is-show"); });
+  });
+})();

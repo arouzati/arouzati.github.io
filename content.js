@@ -121,12 +121,12 @@ window.SITE = {
     },
   ],
 
-  // ── Selected GitHub projects: smaller cards ───────────────────────
-  projects: [
+  // ── Chrome extensions: their own section, shown with a small browser window ──
+  extensions: [
     {
       name: "QuietSync",
       slug: "quietsync",
-      status: "Experiment",
+      status: "In review",
       what: "A Chrome extension that mutes streaming players during ads and unmutes when the show returns. Watch-together mode links play and pause across two computers.",
       forWho: "People who stream in Chrome.",
       statusNote: "Version 1.0 mutes ads on Netflix, Hulu, HBO Max and Prime Video, with picture-in-picture.",
@@ -138,9 +138,6 @@ window.SITE = {
       // at least liveStatsFrom ad breaks. Preview it at http://localhost:8765/?stats=sample
       liveStats: "https://quietsync-relay.qs-watch.workers.dev/stats",
       liveStatsFrom: 50,
-      // Optional picture at the top of a project card. Leave image as "" for none.
-      image: "",
-      imageAlt: "",
       features: [
         "Mutes the ad, then unmutes when the show comes back. It doesn't block, skip or hide anything.",
         "Mutes ads on Netflix, Hulu, HBO Max and Prime Video.",
@@ -158,6 +155,10 @@ window.SITE = {
       ],
       nextLong: "QuietSync is in review for the Chrome Web Store. Until it's approved, you can add it by hand from the install page.",
     },
+  ],
+
+  // ── Selected GitHub projects: smaller cards ───────────────────────
+  projects: [
     {
       name: "roku-ad-mute",
       status: "Experiment",

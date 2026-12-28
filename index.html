@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap">
   <!-- Persian calligraphy, cut down to just the letters the site uses -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&text=%20%D8%A7%D8%AA%D8%B1%D8%B2%D8%B3%D8%B6%D9%81%D9%84%D9%85%D9%88%DA%AF%DB%8C&display=swap">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="themes.css?v=3">
   <script src="theme.js?v=3"></script>
 </head>
@@ -40,6 +40,7 @@
       <nav aria-label="Sections">
         <ul>
           <li><a href="#apps">Apps</a></li>
+          <li class="optional"><a href="#extensions">Extension</a></li>
           <li class="optional"><a href="#projects">Projects</a></li>
           <li class="optional"><a href="#now">Now</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -75,6 +76,13 @@
               <a href="https://arouzati.github.io/lift-log/">Zoor</a> directly.</p>
           </noscript>
         </div>
+      </section>
+
+      <!-- ── Chrome extension (filled from content.js) ──── -->
+      <section id="extensions" aria-labelledby="extensions-title">
+        <p class="eyebrow">Chrome extension</p>
+        <h2 id="extensions-title">For your browser</h2>
+        <div class="apps" id="extension-list"></div>
       </section>
 
       <!-- ── Projects (filled from content.js) ──────────── -->
@@ -145,9 +153,9 @@
     </footer>
   </div>
 
-  <script src="content.js?v=6" defer></script>
-  <script src="main.js?v=5" defer></script>
-  <script src="motion.js?v=3" defer></script>
+  <script src="content.js?v=7" defer></script>
+  <script src="main.js?v=6" defer></script>
+  <script src="motion.js?v=4" defer></script>
   <script src="rug.js?v=3" defer></script>
 </body>
 </html>

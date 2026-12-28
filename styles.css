@@ -227,7 +227,7 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 .badge::before { content: ""; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
 .badge-live { background: var(--indigo); border-color: var(--indigo); color: var(--wool); }
 .badge-live::before { background: var(--saffron); }
-.badge-in-development, .badge-beta { color: var(--madder); }
+.badge-in-development, .badge-in-review, .badge-beta { color: var(--madder); }
 .badge-experiment, .badge-archived { color: var(--indigo-soft); }
 @media (prefers-reduced-motion: no-preference) {
   .badge-live::before { animation: breathe 2.8s var(--ease-out) infinite; }
@@ -309,6 +309,37 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 .project-shot { margin: -8px -8px 6px; border-radius: 2px; overflow: hidden; aspect-ratio: 1; background: var(--indigo); }
 .project-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .project:hover .project-shot img { transform: scale(1.025); } }
+
+/* Chrome extension card: a browser window in place of the phone */
+.app.extension { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.browser { border: 2px solid var(--walnut); border-radius: 10px; overflow: hidden; background: var(--walnut); box-shadow: 0 26px 44px -26px rgba(58, 36, 28, .7); }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 9px 14px 9px 12px; background: var(--field-2); }
+.browser-bar > i { width: 9px; height: 9px; border-radius: 50%; background: var(--walnut); opacity: .35; }
+.browser-url { flex: 1; height: 18px; margin: 0 8px; border-radius: 9px; background: var(--wool); }
+.ext { position: relative; width: 24px; height: 24px; }
+.ext svg { display: block; }
+.ext b { position: absolute; right: -8px; bottom: -5px; padding: 2px 3px; border-radius: 3px; background: #b3261e; color: #fff; font: 700 9px/1 var(--sans); transition: opacity var(--t-2) ease, transform var(--t-2) var(--spring); }
+.screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.screen .show { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ad { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; background: var(--field); color: var(--indigo-soft); font-size: 15px; transition: opacity var(--t-3) ease; }
+.ad strong { font: 400 56px/1 var(--display); color: var(--indigo); }
+.sound { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 9px; padding: 7px 11px; border-radius: 2px; background: var(--indigo); color: var(--wool); font: 600 13px/1 var(--sans); }
+.bars { display: flex; align-items: center; gap: 2px; height: 14px; }
+.bars i { width: 3px; height: 14px; background: var(--saffron); transform: scaleY(.15); transition: transform var(--t-2) var(--ease-out); }
+.sound .on { display: none; }
+.browser.is-show .ad { opacity: 0; }
+.browser.is-show .ext b { opacity: 0; transform: scale(.4); }
+.browser.is-show .off { display: none; }
+.browser.is-show .on { display: inline; }
+.browser.is-show .bars i { transform: scaleY(.6); }
+@media (prefers-reduced-motion: no-preference) {
+  .browser.is-show .bars i { animation: bar 900ms ease-in-out infinite alternate; }
+  .browser.is-show .bars i:nth-child(2) { animation-duration: 620ms; } .browser.is-show .bars i:nth-child(3) { animation-duration: 760ms; }
+  .browser.is-show .bars i:nth-child(4) { animation-duration: 540ms; } .browser.is-show .bars i:nth-child(5) { animation-duration: 820ms; }
+}
+@keyframes bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.extension .stats { margin: 0 0 24px; }
+@media (max-width: 760px) { .app.extension { grid-template-columns: minmax(0, 1fr); } }
 
 /* Live totals card (QuietSync). main.js fills it in once there's enough to show. */
 .stats { background: var(--indigo); color: var(--wool); border-radius: 2px; margin: -8px -8px 6px; padding: 0 24px 20px; overflow: hidden; }

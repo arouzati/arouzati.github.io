@@ -6,7 +6,7 @@
   var main = document.querySelector("[data-app]");
   if (!site || !main) return;
   var slug = main.getAttribute("data-app");
-  var all = (site.apps || []).concat(site.projects || []);
+  var all = (site.apps || []).concat(site.extensions || [], site.projects || []);
   var app = all.filter(function (a) { return a.slug === slug; })[0];
   if (!app) return;
 

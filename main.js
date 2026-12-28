@@ -43,6 +43,34 @@
       "</div></article>";
   }).join("");
 
+  // A card drawn from live totals. Stays hidden until they load and pass liveStatsFrom.
+  function statsCard(p) {
+    return p.liveStats
+      ? '<div class="stats" role="group" aria-label="' + esc(p.name) + ' so far" data-src="' + esc(p.liveStats) + '" data-from="' + (Number(p.liveStatsFrom) || 1) + '" hidden></div>'
+      : "";
+  }
+
+  // Chrome extensions. The little browser window: an ad plays muted; hover or tap and the show is back with sound.
+  var BROWSER =
+    '<div class="browser" role="img" aria-label="A browser window. During an ad, QuietSync shows a red AD badge and the sound is off. When the show returns, the sound comes back.">' +
+      '<div class="browser-bar"><i></i><i></i><i></i><span class="browser-url"></span>' +
+        '<span class="ext"><svg viewBox="0 0 128 128" width="24" height="24"><rect x="4" y="4" width="120" height="120" rx="28" fill="#16305a"/><path d="M20 50H38L60 30V98L38 78H20Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><g fill="none" stroke="#e94560" stroke-width="8" stroke-linecap="round"><path d="M77.6 59.3A18 18 0 0 1 110.6 55"/><path d="M112.4 68.7A18 18 0 0 1 79.4 73"/></g><path d="M114.9 64 118.9 48.9 100.7 57.4ZM75.1 64 71.1 79.1 89.3 70.6Z" fill="#e94560"/></svg><b>AD</b></span></div>' +
+      '<div class="screen">' +
+        '<svg class="show" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="var(--indigo)"/><circle cx="232" cy="62" r="24" fill="var(--saffron)"/><path d="M0 128 70 74 128 118 190 82 320 146V180H0Z" fill="var(--rose)"/><path d="M0 154 92 116 176 152 250 126 320 156V180H0Z" fill="var(--madder)"/></svg>' +
+        '<div class="ad"><strong>Ad</strong><span>1 of 3</span></div>' +
+        '<div class="sound"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="off">Sound off</span><span class="on">Sound on</span></div>' +
+      "</div></div>";
+  var extensions = site.extensions || [];
+  if (!extensions.length) document.getElementById("extensions").hidden = true;
+  document.getElementById("extension-list").innerHTML = extensions.map(function (p) {
+    return '<article class="app extension">' + BROWSER + "<div>" +
+      '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
+      '<p class="what">' + esc(p.what) + "</p>" +
+      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" + statsCard(p) +
+      '<div class="actions"><a class="btn btn-small btn-primary" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel) + ARROW + "</a></div>" + pageLink(p) +
+    "</div></article>";
+  }).join("");
+
   // Projects
   var projectList = document.getElementById("project-list");
   var projects = site.projects || [];
@@ -53,11 +81,7 @@
     var shot = p.image
       ? '<figure class="project-shot"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" width="1080" height="1080" onerror="this.parentNode.remove()"></figure>'
       : "";
-    // A card drawn from live totals. Stays hidden until they load and pass liveStatsFrom.
-    var stats = p.liveStats
-      ? '<div class="stats" role="group" aria-label="' + esc(p.name) + ' so far" data-src="' + esc(p.liveStats) + '" data-from="' + (Number(p.liveStatsFrom) || 1) + '" hidden></div>'
-      : "";
-    return '<article class="project">' + shot + stats +
+    return '<article class="project">' + shot +
       '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
       '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
