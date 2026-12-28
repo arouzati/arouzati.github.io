@@ -96,7 +96,7 @@
         '<ul class="stats-services">' + services.map(function (x) {
           return "<li><span>" + esc(x[0]) + '</span><i aria-hidden="true"><b style="width:' + (x[1] / most * 100).toFixed(1) + '%"></b></i><span class="n">' + count(x[1]) + "</span></li>";
         }).join("") + "</ul>" +
-        '<p class="stats-foot">' + (sample ? "Sample numbers, for preview only" : "From " + count(t.people) + (t.people === 1 ? " person" : " people") + " sharing their counts") + "</p>";
+        '<p class="stats-foot">' + (sample ? "Sample numbers, for preview only" : "From people who share their counts") + "</p>";
       card.hidden = false;
     }).catch(function () {});
   });
