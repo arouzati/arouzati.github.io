@@ -397,7 +397,7 @@ h3 { font: 400 34px/1.05 var(--display); margin: 0; }
 .copy-btn.is-done .idle { opacity: 0; transform: translateY(-70%); }
 .copy-btn.is-done .done { opacity: 1; transform: none; }
 
-.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .socials a {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   text-decoration: none; background: var(--field); border-radius: 3px; padding: 16px 18px;

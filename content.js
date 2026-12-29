@@ -48,6 +48,7 @@ window.SITE = {
       screenshotAlt: "Zoor's Today screen on a phone: an easy 15 minute run with a gold Start button, and the Full body B lift under it.",
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
+        { label: "Instagram", url: "https://www.instagram.com/zoor_app/" },
         { label: "Source", url: "https://github.com/arouzati/lift-log" },
       ],
       // ── Its own page ──
@@ -189,5 +190,6 @@ window.SITE = {
     { label: "X", handle: "@amiricle__", url: "https://x.com/amiricle__" },
     { label: "Instagram", handle: "@amiricle__", url: "https://www.instagram.com/amiricle__/" },
     { label: "Threads", handle: "@amiricle__", url: "https://www.threads.com/@amiricle__" },
+    { label: "Zoor on Instagram", handle: "@zoor_app", url: "https://www.instagram.com/zoor_app/" },
   ],
 };
