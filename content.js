@@ -26,25 +26,26 @@ window.SITE = {
       status: "Live",
       what: "One fast place to log a full gym session: lifting, cardio and mobility.",
       forWho: "People who want their whole workout in one log.",
-      next: "A native iOS version.",
-      screenshot: "images/zoor-today-v39.webp",
+      next: "An iPhone app. I'm building it now.",
+      screenshot: "images/zoor-today-v45.webp",
       // Hover or tap the phone and it clicks through these screens, starting from the screenshot above.
       // tap: where the finger lands on the screen before, in % from the left and top. show: the screen that opens.
       // Optional: hold (ms to stay), scroll (show is a tall image; bar is the tab bar that stays put).
       // A step with no show goes back to the first screen.
       tour: [
-        { tap: [77.6, 48.8], show: "images/tour/zoor-run-start-v39.webp" },
-        { show: "images/tour/zoor-run-v39.webp", hold: 2000 },
+        { tap: [77.6, 48.8], show: "images/tour/zoor-run-start-v45.webp" },
+        { show: "images/tour/zoor-run-v45.webp", hold: 2000 },
         {},
-        { tap: [30.7, 95.7], show: "images/tour/zoor-train-v39.webp" },
-        { tap: [50, 35], show: "images/tour/zoor-day-v39.webp" },
-        { tap: [50, 86.4], show: "images/tour/zoor-workout-v39.webp" },
-        { tap: [89.9, 52.5], show: "images/tour/zoor-logged-v39.webp", hold: 2000 },
-        { tap: [88.5, 95.7], show: "images/tour/zoor-more-v39.webp", hold: 1100 },
-        { tap: [50, 20.3], show: "images/tour/zoor-plan-v39.webp", hold: 2400 },
+        { show: "images/tour/zoor-week-v45.webp", scroll: true, bar: "images/tour/zoor-bar-v45.webp" },
+        { tap: [30.7, 95.7], show: "images/tour/zoor-train-v45.webp" },
+        { tap: [50, 35], show: "images/tour/zoor-day-v45.webp" },
+        { tap: [50, 86.4], show: "images/tour/zoor-workout-v45.webp" },
+        { tap: [89.9, 52.5], show: "images/tour/zoor-logged-v45.webp", hold: 2000 },
+        { tap: [88.5, 95.7], show: "images/tour/zoor-more-v45.webp", hold: 1100 },
+        { tap: [50, 20.3], show: "images/tour/zoor-plan-v45.webp", hold: 2400 },
         { tap: [11.5, 95.7] },
       ],
-      screenshotAlt: "Zoor's Today screen on a phone: an easy 15 minute run with a gold Start button, 10 minutes of mobility and a run-walk timer.",
+      screenshotAlt: "Zoor's Today screen on a phone: an easy 15 minute run with a gold Start button, and the Full body B lift under it.",
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
         { label: "Source", url: "https://github.com/arouzati/lift-log" },
@@ -55,7 +56,8 @@ window.SITE = {
         "Setup builds a plan around your time, your race and any areas to protect.",
         "Weights adjust from how hard each set felt (reps in reserve), set by set.",
         "A library of 109 exercises in 7 groups, plus your own.",
-        "A Today screen with runs, mobility and a 42-week marathon block.",
+        "Today opens on that day's run or lift, with one Start button, and follows a 42-week marathon block.",
+        "Your week at a glance: lifting, running and mobility as rings, bars, badges or one score.",
         "A run-walk timer that beeps at each switch and keeps the screen awake.",
         "A month calendar of everything you've logged.",
         "Levels for strength, cardio and mobility, in plain English.",
@@ -68,8 +70,9 @@ window.SITE = {
         { date: "2026-12-16", text: "The Today screen, run and mobility logging, and the marathon block." },
         { date: "2026-12-17", text: "Run-walk timer and Apple Watch setup steps." },
         { date: "2026-12-25", text: "Guided setup, your own plan, exercise swaps and a month calendar." },
+        { date: "2026-12-29", text: "A new Today screen, weekly rings, colour sets, a simpler run log and first-day tips." },
       ],
-      nextLong: "A native iPhone app, with Apple Health and the rest timer on your watch. Until then it installs to your home screen from the browser.",
+      nextLong: "I'm building the iPhone app now. It reads workouts from Apple Health and sends run-walks to your Apple Watch. Until it's out, Zoor installs to your home screen from the browser.",
     },
     {
       name: "Goftegoo",
@@ -126,11 +129,10 @@ window.SITE = {
     {
       name: "QuietSync",
       slug: "quietsync",
-      status: "In review",
+      status: "Live",
       what: "A Chrome extension that mutes streaming players during ads and unmutes when the show returns. Watch-together mode links play and pause across two computers.",
       forWho: "People who stream in Chrome.",
-      statusNote: "Version 1.0 mutes ads on Netflix, Hulu, HBO Max and Prime Video, with picture-in-picture.",
-      next: "In review for the Chrome Web Store.",
+      statusNote: "Version 1.0 is out. It mutes ads on Netflix, Hulu, HBO Max and Prime Video, with picture-in-picture.",
       tech: ["JavaScript", "Chrome extension", "Cloudflare Worker"],
       url: "https://quietsync-relay.qs-watch.workers.dev/get",
       linkLabel: "Install QuietSync",
@@ -152,8 +154,8 @@ window.SITE = {
         { date: "2026-12-14", text: "End-to-end encryption, picture-in-picture and the stats card." },
         { date: "2026-12-15", text: "Version 0.9: a Netflix pilot for watch together, and an install page." },
         { date: "2026-12-28", text: "Version 1.0: watch together stays in step more reliably, and invite links open the same episode." },
+        { date: "2026-12-29", text: "Launched on the Chrome Web Store." },
       ],
-      nextLong: "QuietSync is in review for the Chrome Web Store. Until it's approved, you can add it by hand from the install page.",
     },
   ],
 
@@ -175,9 +177,8 @@ window.SITE = {
   now: {
     updated: "December 2026",
     items: [
-      "Shipping updates to Zoor.",
+      "Building Zoor's iPhone app.",
       "Building Goftegoo.",
-      "Getting QuietSync into the Chrome Web Store.",
     ],
   },
 
