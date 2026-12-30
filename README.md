@@ -75,7 +75,7 @@ With `screenshot: ""` the card shows a "Screenshot coming" placeholder. Never us
 3. In the repo, go to **Settings > Pages**. Under "Build and deployment", choose **Deploy from a branch**, then **main** and **/ (root)**, and click Save.
 4. Wait a minute or two and open **https://arouzati.github.io**.
 
-Zoor stays at https://arouzati.github.io/lift-log/. Project sites keep working under your main site.
+Zoor is at https://arouzati.github.io/lift-log/, served from the `lift-log` folder here, because its own repo is private. After changing Zoor, run `./update-zoor.sh`, then commit and push this repo. Keep that address: people's workouts are saved in their browser under it.
 
 ## Publish changes later
 

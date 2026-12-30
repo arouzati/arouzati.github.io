@@ -49,7 +49,6 @@ window.SITE = {
       links: [
         { label: "Open the app", url: "https://arouzati.github.io/lift-log/", primary: true },
         { label: "Instagram", url: "https://www.instagram.com/zoor_app/" },
-        { label: "Source", url: "https://github.com/arouzati/lift-log" },
       ],
       // ── Its own page ──
       features: [
