@@ -135,8 +135,8 @@ window.SITE = {
       forWho: "People who stream in Chrome.",
       statusNote: "Version 1.0 is out. It mutes ads on Netflix, Hulu, HBO Max and Prime Video, with picture-in-picture.",
       tech: ["JavaScript", "Chrome extension", "Cloudflare Worker"],
-      url: "https://quietsync-relay.qs-watch.workers.dev/get",
-      linkLabel: "Install QuietSync",
+      url: "https://chromewebstore.google.com/detail/quietsync/fpleeijlgmpjhmdgkogiihconbclgcjl",
+      linkLabel: "Add to Chrome",
       // Optional: a card of live totals, fetched in the visitor's browser. It stays hidden until there are
       // at least liveStatsFrom ad breaks. Preview it at http://localhost:8765/?stats=sample
       liveStats: "https://quietsync-relay.qs-watch.workers.dev/stats",
