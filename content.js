@@ -190,5 +190,6 @@ window.SITE = {
     { label: "Instagram", handle: "@amiricle__", url: "https://www.instagram.com/amiricle__/" },
     { label: "Threads", handle: "@amiricle__", url: "https://www.threads.com/@amiricle__" },
     { label: "Zoor on Instagram", handle: "@zoor_app", url: "https://www.instagram.com/zoor_app/" },
+    { label: "Buy me a coffee", handle: "rouzatiamir", url: "https://buymeacoffee.com/rouzatiamir" },
   ],
 };
