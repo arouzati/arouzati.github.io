@@ -128,7 +128,7 @@ window.SITE = {
       slug: "good-minute",
       subtitle: "A short daily puzzle",
       status: "In development",
-      what: "A daily puzzle game for iPhone. It will run ads and donate the proceeds to charity.",
+      what: "A daily puzzle game for iPhone. Its ads will help raise money for charity.",
       forWho: "Anyone with a minute to spare.",
       next: "Picking which puzzle to keep, then designing it.",
       // No screenshot yet: the app is an unstyled test. An icon shows in place of the phone.
