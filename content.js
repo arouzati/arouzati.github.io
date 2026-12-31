@@ -9,6 +9,7 @@
 //    below the last one, and change the text.
 //  • Screenshots go in the images/ folder. Leave screenshot as ""
 //    and the card shows a "Screenshot coming" placeholder instead.
+//  • No screenshot yet? Give the app an icon instead (see Good Minute).
 //  • status must be one of: "Live", "In development", "Beta",
 //    "Experiment", "Archived"
 // ─────────────────────────────────────────────────────────────────────
@@ -122,6 +123,34 @@ window.SITE = {
       ],
       nextLong: "It's a prototype, and Live still needs testing in real conversations. Email me if your family would like to try it.",
     },
+    {
+      name: "Good Minute",
+      slug: "good-minute",
+      subtitle: "A short daily puzzle",
+      status: "In development",
+      what: "A daily puzzle game for iPhone. It will run ads and donate the proceeds to charity.",
+      forWho: "Anyone with a minute to spare.",
+      next: "Picking which puzzle to keep, then designing it.",
+      // No screenshot yet: the app is an unstyled test. An icon shows in place of the phone.
+      icon: "images/good-minute-icon.svg",
+      iconAlt: "Good Minute's icon: a ring of six dots on deep green, with one gold dot stepping out of the ring.",
+      links: [
+        { label: "Follow the build", url: "mailto:arouzati@gmail.com?subject=Good%20Minute", primary: true },
+      ],
+      features: [
+        "Three puzzles are being tested against each other.",
+        "Seating: seat six guests at a table from a few clues.",
+        "Pass One: each word hands a letter to the next, and every word has to become a new word.",
+        "In Order: put five things in the right order, then see the source for each fact.",
+        "One puzzle keeps your streak going. Anything more is optional.",
+        "A missed day can use a streak freeze, and your total days played never goes down.",
+      ],
+      timeline: [
+        { date: "2026-12-29", text: "First test build: three puzzles, streaks and freezes." },
+        { date: "2026-12-30", text: "Named Good Minute, with a first icon." },
+      ],
+      nextLong: "It's an early test on my own phone, with no ads or donations yet. First I'm picking the puzzle people want to play again tomorrow. Email me if you'd like to try it.",
+    },
   ],
 
   // ── Chrome extensions: their own section, shown with a small browser window ──
@@ -179,6 +208,7 @@ window.SITE = {
     items: [
       "Building Zoor's iPhone app.",
       "Building Goftegoo.",
+      "Testing puzzles for Good Minute.",
     ],
   },
 

@@ -34,6 +34,8 @@
 
   var picture = app.screenshot
     ? '<div class="phone-stage"><div class="phone" data-app="' + esc(slug) + '"><img src="/' + esc(app.screenshot) + '" alt="' + esc(app.screenshotAlt) + '" fetchpriority="high" width="320" height="640"></div></div>'
+    : app.icon
+    ? '<img class="app-icon" data-app="' + esc(slug) + '" src="/' + esc(app.icon) + '" alt="' + esc(app.iconAlt) + '" width="320" height="320">'
     : '<div class="rug-wrap"><button class="rug" type="button" data-rug data-seed="' + esc(slug) + '" aria-label="A small rug woven for ' + esc(app.name) + '. Click to weave a new one."><canvas aria-hidden="true"></canvas></button></div>';
 
   var html =
