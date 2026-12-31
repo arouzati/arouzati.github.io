@@ -31,7 +31,7 @@ html[data-theme="star"] {
 }
 
 /* The new look spreads out from the rug: theme.js grows a circle over the old page */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.look-spread::view-transition-old(root), html.look-spread::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Colours are already swapped inside the circle, so nothing should fade on its own */
 html.look-spread *, html.look-spread *::before, html.look-spread *::after { transition: none !important; }
 

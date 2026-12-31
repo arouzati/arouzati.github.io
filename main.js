@@ -38,7 +38,7 @@
         '<div class="app-head"><h3>' + title(a) + "</h3>" + nameFa(a) + badge(a.status) + "</div>" +
         (a.subtitle ? '<p class="subtitle">' + esc(a.subtitle) + "</p>" : "") +
         '<p class="what">' + esc(a.what) + "</p>" +
-        '<dl class="facts">' + fact("For", a.forWho) + fact("Privacy", a.note) + fact("Next", a.next) + "</dl>" +
+        '<dl class="facts">' + fact("Privacy", a.note) + fact("Next", a.next) + "</dl>" +
         '<div class="actions">' + links + "</div>" + pageLink(a) +
       "</div></article>";
   }).join("");
@@ -66,7 +66,7 @@
     return '<article class="app extension">' + BROWSER + "<div>" +
       '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
-      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" + statsCard(p) +
+      '<dl class="facts">' + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" + statsCard(p) +
       '<div class="actions"><a class="btn btn-small btn-primary" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel) + ARROW + "</a></div>" + pageLink(p) +
     "</div></article>";
   }).join("");
@@ -76,7 +76,6 @@
   var projects = site.projects || [];
   if (!projects.length) document.getElementById("projects").hidden = true;
   projectList.innerHTML = projects.map(function (p) {
-    var tech = (p.tech || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     // If the image file is missing, the figure removes itself instead of showing a broken image
     var shot = p.image
       ? '<figure class="project-shot"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" width="1080" height="1080" onerror="this.parentNode.remove()"></figure>'
@@ -84,8 +83,7 @@
     return '<article class="project">' + shot +
       '<div class="app-head"><h3>' + title(p) + "</h3>" + badge(p.status) + "</div>" +
       '<p class="what">' + esc(p.what) + "</p>" +
-      '<dl class="facts">' + fact("For", p.forWho) + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
-      (tech ? '<ul class="tech" aria-label="Built with">' + tech + "</ul>" : "") +
+      '<dl class="facts">' + fact("Status", p.statusNote) + fact("Next", p.next) + "</dl>" +
       '<div class="more-row"><a class="more ink" ' + linkAttrs(p.url) + ">" + esc(p.linkLabel || "View on GitHub") + ARROW + "</a>" +
         (p.slug ? '<a class="more ink" href="' + pageUrl(p) + '">More about ' + esc(p.name) + "</a>" : "") + "</div>" +
       "</article>";
@@ -138,7 +136,7 @@
   }
   document.getElementById("social-list").innerHTML = (site.socials || []).map(function (s) {
     return "<li><a " + linkAttrs(s.url) + ' aria-label="' + esc(s.label) + ", " + esc(s.handle) + ' (opens in a new tab)">' +
-      '<span class="label">' + esc(s.label) + ARROW + '</span><span class="handle">' + esc(s.handle) + "</span></a></li>";
+      esc(s.label) + ARROW + "</a></li>";
   }).join("");
 
   document.getElementById("year").textContent = new Date().getFullYear();
