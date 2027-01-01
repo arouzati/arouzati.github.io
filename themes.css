@@ -67,6 +67,7 @@ html[data-dim] .show { --indigo: #1C2550; }
 html[data-dim] .btn-primary { --madder: var(--dye); --madder-deep: var(--dye-deep); --wool: var(--cream); }
 html[data-dim] ::selection { color: #181B2C; }
 html[data-dim] .rug { filter: brightness(.86) drop-shadow(0 22px 30px rgba(0, 0, 0, .45)); }
+html[data-dim] .site-footer .fringe { opacity: .38; }
 html[data-dim] main > section:first-of-type::before { filter: brightness(.86); }
 
 /* The new look spreads out from the rug: theme.js grows a circle over the old page */

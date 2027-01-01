@@ -316,6 +316,71 @@
     return g;
   }
 
+  // ── Fringe: the warp left long ──────────────────────────────────
+  // Neighbouring threads are tied in a small knot near the edge; below it the loose
+  // cotton ends fan out, each with its own lean, curl and length.
+  var COTTON = ["#F7EFDD", "#EADDC2", "#DCCAA6", "#CDB88F", "#F1E6CF"];
+  function fringe(canvas, w, h, gap, up, seed) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), r = rng(seed), pad = gap;
+    canvas.style.width = w + pad * 2 + "px"; canvas.style.height = h + "px";
+    canvas.width = Math.round((w + pad * 2) * dpr); canvas.height = Math.round(h * dpr);
+    var c = canvas.getContext("2d");
+    c.scale(dpr, dpr);
+    if (up) { c.translate(0, h); c.scale(1, -1); }
+    c.translate(pad, 0);
+    c.lineCap = "round";
+    var n = Math.max(1, Math.round(w / gap)), step = w / n;
+    for (var i = 0; i < n; i++) {
+      var mid = (i + 0.5) * step, kx = mid + (r() - 0.5) * step * 0.22, ky = h * (0.2 + r() * 0.07);
+      var lean = (r() - 0.5) * step * 0.5, strands = 6 + Math.floor(r() * 3), s, t;
+      // From the edge, threads gather into the knot
+      for (s = 0; s < 4; s++) {
+        t = (s / 3 - 0.5) * step * 0.8;
+        c.strokeStyle = COTTON[1 + (s + i) % 3]; c.lineWidth = gap * 0.11;
+        c.beginPath(); c.moveTo(mid + t, 0); c.quadraticCurveTo(mid + t * 0.8, ky * 0.6, kx, ky); c.stroke();
+      }
+      // Below it they splay. Each strand is drawn over its own shadow so the fan reads clearly
+      for (s = 0; s < strands; s++) {
+        t = (s / (strands - 1) - 0.5) + (r() - 0.5) * 0.14;
+        var len = h * (0.97 - Math.abs(t) * 0.22 - r() * 0.17), ex = kx + lean + t * step * 1.12;
+        var c1x = kx + t * step * 0.28, c2x = ex + (r() - 0.5) * step * 0.42;
+        for (var pass = 0; pass < 2; pass++) {
+          c.strokeStyle = pass ? COTTON[Math.floor(r() * COTTON.length)] : "rgba(92, 66, 40, .34)";
+          c.lineWidth = gap * (pass ? 0.105 : 0.17);
+          var o = pass ? 0 : gap * 0.05;
+          c.beginPath(); c.moveTo(kx + o, ky);
+          c.bezierCurveTo(c1x + o, ky + (len - ky) * 0.35, c2x + o, ky + (len - ky) * 0.7, ex + o, len);
+          c.stroke();
+        }
+      }
+      // The knot itself
+      c.fillStyle = "rgba(92, 66, 40, .5)";
+      c.beginPath(); c.ellipse(kx + gap * 0.04, ky + gap * 0.06, gap * 0.21, gap * 0.18, 0, 0, 7); c.fill();
+      c.fillStyle = COTTON[i % 2];
+      c.beginPath(); c.ellipse(kx, ky, gap * 0.17, gap * 0.14, (r() - 0.5) * 0.8, 0, 7); c.fill();
+    }
+  }
+  function fringeCanvas(parent) {
+    var f = document.createElement("canvas");
+    f.className = "fringe"; f.setAttribute("aria-hidden", "true");
+    parent.appendChild(f);
+    return f;
+  }
+
+  // The same fringe hangs from the line above the footer
+  var footer = document.querySelector(".site-footer");
+  if (footer) {
+    var hem = fringeCanvas(footer), hemW = 0;
+    var drawHem = function () {
+      if (footer.clientWidth === hemW) return;
+      hemW = footer.clientWidth;
+      fringe(hem, hemW, 26, 11, false, 41);
+      hem.style.left = "-11px";
+    };
+    if (window.ResizeObserver) new ResizeObserver(drawHem).observe(footer); else window.addEventListener("resize", drawHem);
+    drawHem();
+  }
+
   // ── One rug on the page ─────────────────────────────────────────
   function Rug(host) {
     // An unnamed rug follows the page's theme (html data-theme), if it has one
@@ -323,6 +388,7 @@
     var COLS = S.cols, ROWS = S.rows;
     var canvas = host.querySelector("canvas");
     var ctx = canvas.getContext("2d");
+    var ends = [fringeCanvas(host), fringeCanvas(host)];
     var named = host.getAttribute("data-seed");
     var seed = named ? Array.prototype.reduce.call(named, function (h, ch) { return (h * 31 + ch.charCodeAt(0)) | 0; }, 7)
       : 1407;
@@ -363,6 +429,12 @@
       t.fillStyle = "rgba(30,20,15," + S.line + ")"; t.fillRect(K - 1, 0, 1, K); t.fillRect(0, K - 1, K, 1);
       pile = ctx.createPattern(tile, "repeat");
       draw();
+      var w = knot * COLS, gap = Math.max(6, Math.min(11, w / 30)), h = Math.round(gap * 2.7);
+      ends.forEach(function (f, i) {
+        fringe(f, w, h, gap, !i, 11 + i * 6);
+        f.style.left = canvas.offsetLeft - gap + "px";
+        f.style.top = (i ? canvas.offsetTop + knot * ROWS - 1 : canvas.offsetTop - h + 1) + "px";
+      });
     }
 
     function draw() {

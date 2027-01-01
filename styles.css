@@ -147,7 +147,7 @@ a, button { outline: 2.5px solid transparent; outline-offset: 8px; transition: o
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* The rug: framed by its own fringe, top and bottom */
-.rug-wrap { display: grid; justify-items: center; gap: 12px; }
+.rug-wrap { display: grid; justify-items: center; gap: 26px; }
 .rug {
   position: relative; display: block; width: clamp(210px, 20vw, 420px);
   padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation;
@@ -155,12 +155,8 @@ a, button { outline: 2.5px solid transparent; outline-offset: 8px; transition: o
   transition: transform 500ms var(--spring), filter var(--t-2) ease;
 }
 .rug canvas { display: block; margin: 0 auto; }
-.rug::before, .rug::after {           /* fringe: the warp threads left long */
-  content: ""; position: absolute; left: 6%; right: 6%; height: 14px;
-  background: repeating-linear-gradient(90deg, #E9DCC3 0 2px, transparent 2px 5px);
-}
-.rug::before { top: -13px; }
-.rug::after { bottom: -13px; }
+/* Fringes are drawn by rug.js: one at each end of a rug, one along the foot of the page */
+.rug .fringe, .site-footer .fringe { position: absolute; display: block; margin: 0; max-width: none; pointer-events: none; }
 .rug:hover { transform: rotate(-1.2deg) translateY(-2px); }
 .rug:active { transform: scale(.98); transition-duration: 120ms; }
 .rug-note { font-size: 13px; color: var(--indigo-soft); margin: 8px 0 0; text-align: center; }
@@ -395,13 +391,9 @@ h3 { font: 400 clamp(32px, 26px + .6vw, 42px)/1.05 var(--display); margin: 0; }
 .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 2.4vw, 40px); }
 .socials a { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: none; }
 
-/* ── Footer: ends in the rug's fringe ───────────────────────────── */
-.site-footer { position: relative; margin-top: 24px; padding: 28px 0 64px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--indigo-soft); }
-.site-footer::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
-  background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 6px);
-  -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent);
-}
+/* ── Footer: opens with the rug's fringe ───────────────────────────── */
+.site-footer { position: relative; margin-top: 24px; padding: 54px 0 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--indigo-soft); }
+.site-footer .fringe { top: 0; opacity: .85; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--madder); }
 .up { display: inline-block; transition: transform 420ms var(--spring); }
@@ -461,9 +453,6 @@ h3 { font: 400 clamp(32px, 26px + .6vw, 42px)/1.05 var(--display); margin: 0; }
 
 /* The first rug, a coarse village weave, beside About */
 .rug.rug-small { width: 156px; margin: 40px 0 14px 4px; filter: drop-shadow(0 14px 20px rgba(58, 36, 28, .25)); }
-.rug.rug-small::before, .rug.rug-small::after { height: 10px; }
-.rug.rug-small::before { top: -9px; }
-.rug.rug-small::after { bottom: -9px; }
 .rug.rug-small canvas { margin: 0; }
 @media (max-width: 700px) { .rug.rug-small { width: 124px; margin: 26px 0 10px 4px; } }
 
