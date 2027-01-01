@@ -30,6 +30,45 @@ html[data-theme="star"] {
   --guard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' shape-rendering='crispEdges'%3E%3Crect width='16' height='10' fill='%234670C4'/%3E%3Crect y='0' width='16' height='1' fill='%231A2248'/%3E%3Crect y='9' width='16' height='1' fill='%231A2248'/%3E%3Cpath fill='%23F7F2E5' d='M7 3h2v1h1v2h-1v1H7V6H6V4h1z'/%3E%3Cpath fill='%23A0502F' d='M0 1h3v1H2v1H1v1H0zM16 1h-3v1h1v1h1v1h1zM0 9h3V8H2V7H1V6H0zM16 9h-3V8h1V7h1V6h1z'/%3E%3C/svg%3E");
 }
 
+/* ── Dimmed: each look after dark. Text and ground swap places. ─────
+   --cream is the light text on coloured panels, --dye the button colour. */
+html[data-dim] {
+  color-scheme: dark;
+  --wool: #181B2C; --field: #22263A; --field-2: #2D3249;
+  --indigo: #E9DECB; --indigo-soft: #B5B0AE;
+  --madder: #E58C7B; --saffron-ink: #DFA22A;
+  --walnut: #523F37; --line: #3A3F57;
+  --cream: #F1E7D7; --dye: #9C2A22; --dye-deep: #B23A30;
+}
+html[data-dim][data-theme="nain"] {
+  --wool: #122023; --field: #1A2C30; --field-2: #24393E;
+  --indigo: #E3E4DA; --indigo-soft: #A6B5B2;
+  --madder: #80BDC5; --saffron-ink: #CDB87F;
+  --walnut: #3E5155; --line: #2F454A;
+  --dye: #1F6470; --dye-deep: #287886;
+}
+html[data-dim][data-theme="crimson"] {
+  --wool: #1F1416; --field: #2B1D20; --field-2: #39282B;
+  --indigo: #EDDFCB; --indigo-soft: #BDADA3;
+  --madder: #EA918C; --saffron-ink: #D4AE68;
+  --walnut: #573D3B; --line: #483335;
+  --dye: #8C1A22; --dye-deep: #A52831;
+}
+html[data-dim][data-theme="star"] {
+  --wool: #151C2B; --field: #1E2739; --field-2: #29344A;
+  --indigo: #E9E2D2; --indigo-soft: #AEB4C0;
+  --madder: #93B5EC; --saffron-ink: #8FB0DE;
+  --walnut: #3E4A61; --line: #35415A;
+  --dye: #2B56A8; --dye-deep: #3767C0;
+}
+/* Panels that were dark on light stay dark, with light text */
+html[data-dim] :is(.next-box, .sound, .stats) { --indigo: var(--field-2); --wool: var(--cream); }
+html[data-dim] .show { --indigo: #1C2550; }
+html[data-dim] .btn-primary { --madder: var(--dye); --madder-deep: var(--dye-deep); --wool: var(--cream); }
+html[data-dim] ::selection { color: #181B2C; }
+html[data-dim] .rug { filter: brightness(.86) drop-shadow(0 22px 30px rgba(0, 0, 0, .45)); }
+html[data-dim] main > section:first-of-type::before { filter: brightness(.86); }
+
 /* The new look spreads out from the rug: theme.js grows a circle over the old page */
 html.look-spread::view-transition-old(root), html.look-spread::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* Colours are already swapped inside the circle, so nothing should fade on its own */

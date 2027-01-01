@@ -9,7 +9,7 @@
 //    below the last one, and change the text.
 //  • Screenshots go in the images/ folder. Leave screenshot as ""
 //    and the card shows a "Screenshot coming" placeholder instead.
-//  • No screenshot yet? Give the app an icon instead (see Good Minute).
+//  • No screenshot yet? Give the app an icon instead: icon: "images/name.svg" and iconAlt: "…".
 //  • status must be one of: "Live", "In development", "Beta",
 //    "Experiment", "Archived"
 // ─────────────────────────────────────────────────────────────────────
@@ -130,10 +130,18 @@ window.SITE = {
       status: "In development",
       what: "A daily puzzle game for iPhone. Its ads will help raise money for charity.",
       forWho: "Anyone with a minute to spare.",
-      next: "Picking which puzzle to keep, then designing it.",
-      // No screenshot yet: the app is an unstyled test. An icon shows in place of the phone.
-      icon: "images/good-minute-icon.svg",
-      iconAlt: "Good Minute's icon: a ring of six dots on deep green, with one gold dot stepping out of the ring.",
+      next: "Picking which puzzle to keep.",
+      screenshot: "images/good-minute-seating-v1.webp",
+      screenshotAlt: "Good Minute's Seating puzzle on a phone: Fay, Ben and Eli are at a table for six, and four clues below say where Ana, Cleo and Dev can go.",
+      tour: [
+        { tap: [11.4, 52.1], show: "images/tour/good-minute-seat1-v1.webp", hold: 900 },
+        { tap: [49.9, 38.2], show: "images/tour/good-minute-seat2-v1.webp" },
+        { tap: [11.4, 52.1], show: "images/tour/good-minute-seat3-v1.webp", hold: 900 },
+        { tap: [22.6, 38.2], show: "images/tour/good-minute-seat4-v1.webp" },
+        { tap: [11.4, 52.1], show: "images/tour/good-minute-seat5-v1.webp", hold: 900 },
+        { tap: [22.6, 22.3], show: "images/tour/good-minute-seat6-v1.webp", hold: 2600 },
+        {},
+      ],
       links: [
         { label: "Follow the build", url: "mailto:arouzati@gmail.com?subject=Good%20Minute", primary: true },
       ],
@@ -148,6 +156,7 @@ window.SITE = {
       timeline: [
         { date: "2026-12-29", text: "First test build: three puzzles, streaks and freezes." },
         { date: "2026-12-30", text: "Named Good Minute, with a first icon." },
+        { date: "2026-12-31", text: "A proper design, with three looks to choose from." },
       ],
       nextLong: "It's an early test on my own phone, with no ads or donations yet. First I'm picking the puzzle people want to play again tomorrow. Email me if you'd like to try it.",
     },
